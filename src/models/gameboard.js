@@ -1,0 +1,37 @@
+import { Ship } from "./ship";
+
+export class Gameboard {
+    constructor (size = 10) {
+        this.size = size;
+        // Create a 2D 10 x 10 filled with null
+        this.grid = Array.from({ length: size}, () => Array(size).fill(null));
+        this.ships = [];
+        this.missedAttacks = [];
+    }
+    // Allows users to place ships
+    placeShips(length, startRow, startCol, rowDir, colDir) {
+        // Validate all cells
+        const cells = [];
+        for (let i = 0; i < length; i++) {
+            // Move to next position based on given direction
+            r = startRow + (i * rowDir);
+            c = startCol + (i * colDir);
+            // Ensure we are inside the grid and cell is not occupied
+            if (r < 0 || r >= this.size || c < 0 || c >= this.size) return null;
+            if (this.grid[r][c] !== null) return null;
+            cells.push([r, c]);
+        }
+        let ship = new Ship(length);
+        cells.forEach(([r, c]) => (this.grid[r][c] = ship));
+        // add ship to ships Array
+        this.ships.push(ship);
+        return ship;
+    }
+    recieveAttack(r, c) {
+        const ship = this.grid[row][col];
+        if (ship)
+            ship.hit();
+        else
+            this.missedAttacks.push([row, col]);
+    }
+}

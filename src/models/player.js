@@ -1,14 +1,27 @@
+import { Gameboard } from "./gameboard";
+
 export class Player {
-    constructor (name) {
+    constructor (name, type) {
         this.name = name;
+        this.type = type;
+        this.gameBoard = new Gameboard();
+        this.opponent = null;
+    }
+    setOppenent(player) {
+        this.opponent = player;
     }
     // Release the battle ships
-
+    releaseShip(length, startRow, startCol, rowDir, colDir) {
+        this.gameBoard.placeShips(length, startRow, startCol, rowDir, colDir);
+    }
     // Attack
-
+    attackShip(row, col) {
+        return this.opponent.gameBoard.recieveAttack(row, col);
+    }
     // check winner
-
-    // get game board (maybe)
-
+    youWin() {
+        return this.opponent.gameBoard.ships.every(ship => ship.isSunk());
+    }
+        
     // generate computer attack
 }

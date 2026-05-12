@@ -1,3 +1,9 @@
+import { setupGame } from "./ui/eventHandler.js";
 import { displayUserBoard } from "./ui/renderBoard.js";
 
-displayUserBoard();
+document.addEventListener("DOMContentLoaded", () => {
+    displayUserBoard();
+    setupGame();
+});
+
+

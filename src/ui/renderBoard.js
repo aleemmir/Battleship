@@ -30,6 +30,7 @@ function generateShips() {
         const ship = document.createElement('div');
         ship.classList.add("ship");
         ship.setAttribute("data-length", shipLength);
+        ship.setAttribute('data-id', crypto.randomUUID());
         shipsContainer.appendChild(ship);
 
         for (let i = 0; i < shipLength; i++) {

@@ -71,3 +71,8 @@ body {
     width: var(--cell-size);
     height: var(--cell-size);
 }
+
+/* Style applied when user selects a ship to place*/
+.selected {
+    background-color: blue;
+}

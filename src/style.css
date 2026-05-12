@@ -1,17 +1,73 @@
 * {
     padding: 0px;
     margin: 0px;
+    box-sizing: border-box;
+}
+
+:root {
+    --cell-size: 2.5rem;
 }
 
 body {
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
+    height: 100vh;
 }
 
-#item {
+#title {
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+    font-size: 2.5rem;
+}
+
+#username-form {
+    display: hidden;
+    justify-content: center;
+    align-items: center;
+    margin-top: 5rem;
+}
+
+#username-form > * {
+    font-size: 1.5rem;
+}
+
+#start-game {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    width: 35rem;
+}
+
+#ships {
     display: flex;
     justify-content: center;
     align-items: center;
+    flex-wrap: wrap;
+    column-gap: 1.5rem;
+}
+
+.ship {
+    display: flex;
+    margin-top: 1rem;  
+}
+
+.ship > div {
+    border: 1px solid black;
+    width: var(--cell-size);
+    height: var(--cell-size);
+}
+
+#initial-board {
+    display: grid;
+    grid-template-columns: repeat(10, var(--cell-size));
+    margin-top: 1rem;
+}
+
+#initial-board > div {
+    border: 1px solid black;
+    width: var(--cell-size);
+    height: var(--cell-size);
 }

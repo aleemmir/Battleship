@@ -6,14 +6,12 @@ export function displayUserBoard() {
 }
 
 function generateBoard() {
-    let user = new Player('Steve', 'human');
-    const board = user.gameBoard.grid
-
     const container = document.getElementById('initial-board');
     for (let i = 0; i < 10; i++) {
         for (let j = 0; j < 10; j++) {
             const div = document.createElement('div');
             container.appendChild(div);
+            div.setAttribute('data-cell', [i, j]);
             div.setAttribute('data-row', i);
             div.setAttribute('data-col', j);
         }
@@ -30,7 +28,7 @@ function generateShips() {
         const ship = document.createElement('div');
         ship.classList.add("ship");
         ship.setAttribute("data-length", shipLength);
-        ship.setAttribute('data-id', crypto.randomUUID());
+        ship.setAttribute('data-selected', false);
         shipsContainer.appendChild(ship);
 
         for (let i = 0; i < shipLength; i++) {

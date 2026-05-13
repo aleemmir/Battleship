@@ -8,25 +8,34 @@ export class Gameboard {
         this.ships = [];
         this.missedAttacks = [];
     }
-    // Allows users to place ships
-    placeShips(length, startRow, startCol, rowDir, colDir) {
+
+    validatePlacement(length, startRow, startCol, rowDir, colDir) {
         // Validate all cells
         const cells = [];
         for (let i = 0; i < length; i++) {
             // Move to next position based on given direction
-            r = startRow + (i * rowDir);
-            c = startCol + (i * colDir);
+            let r = startRow + (i * rowDir);
+            let c = startCol + (i * colDir);
             // Ensure we are inside the grid and cell is not occupied
             if (r < 0 || r >= this.size || c < 0 || c >= this.size) return null;
             if (this.grid[r][c] !== null) return null;
             cells.push([r, c]);
         }
+        return cells;
+    }
+
+    // Allows users to place ships
+    placeShips(length, startRow, startCol, rowDir, colDir) {
+        const cells = this.validatePlacement(length, startRow, startCol, rowDir, colDir);
+        if (!cells) return null;
+
         let ship = new Ship(length);
         cells.forEach(([r, c]) => (this.grid[r][c] = ship));
         // add ship to ships Array
         this.ships.push(ship);
         return ship;
     }
+    
     recieveAttack(row, col) {
         const ship = this.grid[row][col];
         if (ship)

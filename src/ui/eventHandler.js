@@ -1,4 +1,5 @@
 import { Player } from "../models/player.js";
+import { clearBoard, renderHoverEffect, addClass, removeClass } from "./display.js";
 
 export function submitUserName() {
     const form = document.getElementById("username-form");
@@ -22,6 +23,11 @@ export function setupGame() {
     const board = document.getElementById('initial-board');
     const ships = document.querySelectorAll('.ship');
 
+    const clearBtn = document.getElementById('clear-btn');
+    clearBtn.addEventListener('click', () => {
+        clearBoard(user, board, ships);
+    });
+
     selectShip(user, board, ships);
 }
 
@@ -37,36 +43,40 @@ function selectShip(player, board, ships) {
             for (const cell of cells) {
                 cell.classList.add('selected');
             }
-            renderPlacedShips(player, board, ships);
+            const dir = getCurrentDirection();
+            renderPlacedShips(player, board, ships, dir);
         });
     });
 }
+
 // Helper for select ships
 function removeSelect(ships) {
      ships.forEach(ship => {
-        // Update data-selected attribute to be false
-        ship.setAttribute('data-selected', false);
-        // Remove selected class from all cells (ship's children)
-        ship.childNodes.forEach(cell => cell.classList.remove('selected'));
+        if (ship.dataset.selected === 'true') {
+            // Update data-selected attribute to be false
+            ship.setAttribute('data-selected', false);
+            // Remove selected class from all cells (ship's children)
+            ship.childNodes.forEach(cell => cell.classList.remove('selected'));
+        }
     });
 }
 
-function renderPlacedShips(player, board, ships) {
+// Helper for select ships
+function getCurrentDirection() {
+    const selected = document.querySelector('input[name="direction"]:checked');
+    if (selected.value === '[0, 1]') return [0, 1];
+    if (selected.value === '[1, 0]') return [1, 0];
+}
+
+function removeShip() {
+
+}
+
+function renderPlacedShips(player, board, ships, dir) {
     // get selected ship and its length
     let selectedShip = document.querySelector('[data-selected=true]');
     let shipLength = Number(selectedShip.getAttribute('data-length'));
-    let dir = [0, 1]; // Default to [0, 1]
     let lastPlacement = null; // track the last rendered hover
-
-    // toggle direction if 'a' or 'd' is pressed
-    const keyHandler = (e) => {
-        const keys = ['a', 'w', 's', 'd'];
-        if (keys.includes(e.key)) {
-            dir = changeDirection(e.key);
-        }
-    };
-    document.addEventListener('keydown', keyHandler);
-    console.log(dir);
     const cellHandlers = [];
 
     // Add of hover effect
@@ -93,11 +103,11 @@ function renderPlacedShips(player, board, ships) {
             if (!placed) return;
 
             // Clean up all event listeners once the ship is placed
-            document.removeEventListener('keydown', mouseenter);
             cellHandlers.forEach(({ cell, mouseenter, mouseleave, click}) => {
                 cell.removeEventListener('mouseenter', mouseenter);
                 cell.removeEventListener('mouseleave', mouseleave);
                 cell.removeEventListener('click', click);
+                removeSelect(ships);
             });
         }
         // Add back event listeners for new cell;
@@ -109,28 +119,6 @@ function renderPlacedShips(player, board, ships) {
     });
 }
 
-function renderHoverEffect(placement, callback) {
-    placement.forEach(cell => {
-        const div = document.querySelector(`[data-cell="${cell[0]},${cell[1]}"]`);
-        callback(div, 'selected');
-    });
-}
 
-function addClass(element, className) {
-    element.classList.add(className);
-}
 
-function removeClass(element, className) {
-    element.classList.remove(className);
-}
 
-function changeDirection(key) {
-    if (key === 'a')
-        return [- 1, 0];
-    else if (key === 'w')
-        return [0, 1];
-    else if (key === 'd')
-        return [1, 0];
-    else 
-        return [0, -1];
-}

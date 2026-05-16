@@ -14,6 +14,9 @@ export class Player {
     releaseShip(length, startRow, startCol, rowDir, colDir) {
         this.gameBoard.placeShips(length, startRow, startCol, rowDir, colDir);
     }
+    undoLastShip() {
+        return this.gameBoard.undoLastPlacement();
+    }
     // Attack
     attackShip(row, col) {
         return this.opponent.gameBoard.recieveAttack(row, col);

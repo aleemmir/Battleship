@@ -37,3 +37,28 @@ function generateShips() {
         }
     });
 }
+
+export function clearBoard(player, board, ships) {
+    // Clear grid
+    player.gameBoard.grid.clearGrid();
+    removeSelect(ships);
+    // Unhide all ships
+    ships.forEach(ship => {
+        ship.removeAttribute('style');
+    });
+}
+
+export function renderHoverEffect(placement, callback) {
+    placement.forEach(cell => {
+        const div = document.querySelector(`[data-cell="${cell[0]},${cell[1]}"]`);
+        callback(div, 'selected');
+    });
+}
+
+export function addClass(element, className) {
+    element.classList.add(className);
+}
+
+export function removeClass(element, className) {
+    element.classList.remove(className);
+}

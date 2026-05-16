@@ -18,8 +18,20 @@
 
     <div id="start-game">
         <div id="ships"></div>
+        <div>
+            <h3>Direction:</h3>
+
+            <input type="radio" name="direction" id="horizontal" value="[0, 1]" checked>
+            <label for="horizontal">Horizontal</label>
+            
+            <input type="radio" name="direction" id="vertical" value="[1, 0]">
+            <label for="vertical">Vertical</label>
+        </div>
+
         <div id="initial-board"></div>
+
     </div>
     
+    <div><button id="clear-btn">Clear</button></div>
 </body>
 </html>

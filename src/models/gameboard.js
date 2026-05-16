@@ -14,7 +14,7 @@ export class Gameboard {
         const cells = [];
         for (let i = 0; i < length; i++) {
             // Move to next position based on given direction
-            let r = startRow + (i * rowDir);
+            let r = startRow + (i * rowDir); 
             let c = startCol + (i * colDir);
             // Ensure we are inside the grid and cell is not occupied
             if (r < 0 || r >= this.size || c < 0 || c >= this.size) return null;
@@ -42,5 +42,12 @@ export class Gameboard {
             ship.hit();
         else
             this.missedAttacks.push([row, col]);
+    }
+
+    clearGrid() {
+        // Clear ships Array
+        this.ships = [];
+        // Clear board
+        this.grid = Array.from({ length: size}, () => Array(size).fill(null));
     }
 }

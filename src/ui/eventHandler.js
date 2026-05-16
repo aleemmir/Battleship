@@ -1,5 +1,5 @@
 import { Player } from "../models/player.js";
-import { clearBoard, renderHoverEffect, addClass, removeClass } from "./display.js";
+import { removeShipDisplay, clearBoard, renderHoverEffect, addClass, removeClass } from "./display.js";
 
 export function submitUserName() {
     const form = document.getElementById("username-form");
@@ -32,10 +32,11 @@ export function setupGame() {
 }
 
 function selectShip(player, board, ships) {
+    // Remove selected from all cells in every ship
+    //removeShipDisplay(ships);
+
     ships.forEach(ship => {
         ship.addEventListener('click', () => {
-            // Remove selected from all cells in every ship
-            removeSelect(ships);
             // Update current ship to selected
             ship.setAttribute("data-selected", true);
             // Add selected class to all cells 
@@ -47,29 +48,6 @@ function selectShip(player, board, ships) {
             renderPlacedShips(player, board, ships, dir);
         });
     });
-}
-
-// Helper for select ships
-function removeSelect(ships) {
-     ships.forEach(ship => {
-        if (ship.dataset.selected === 'true') {
-            // Update data-selected attribute to be false
-            ship.setAttribute('data-selected', false);
-            // Remove selected class from all cells (ship's children)
-            ship.childNodes.forEach(cell => cell.classList.remove('selected'));
-        }
-    });
-}
-
-// Helper for select ships
-function getCurrentDirection() {
-    const selected = document.querySelector('input[name="direction"]:checked');
-    if (selected.value === '[0, 1]') return [0, 1];
-    if (selected.value === '[1, 0]') return [1, 0];
-}
-
-function removeShip() {
-
 }
 
 function renderPlacedShips(player, board, ships, dir) {
@@ -107,7 +85,7 @@ function renderPlacedShips(player, board, ships, dir) {
                 cell.removeEventListener('mouseenter', mouseenter);
                 cell.removeEventListener('mouseleave', mouseleave);
                 cell.removeEventListener('click', click);
-                removeSelect(ships);
+                removeShipDisplay(ships);
             });
         }
         // Add back event listeners for new cell;
@@ -119,6 +97,9 @@ function renderPlacedShips(player, board, ships, dir) {
     });
 }
 
-
-
-
+// Helper for select ships
+function getCurrentDirection() {
+    const selected = document.querySelector('input[name="direction"]:checked');
+    if (selected.value === '[0, 1]') return [0, 1];
+    if (selected.value === '[1, 0]') return [1, 0];
+}

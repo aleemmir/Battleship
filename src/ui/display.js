@@ -40,11 +40,30 @@ function generateShips() {
 
 export function clearBoard(player, board, ships) {
     // Clear grid
-    player.gameBoard.grid.clearGrid();
-    removeSelect(ships);
-    // Unhide all ships
+    player.gameBoard.clearGrid();
+    removeShipDisplay(ships);
+    // Unhide all ships and update the data-selected attribute to false
     ships.forEach(ship => {
         ship.removeAttribute('style');
+        // Update data-selected attribute to be false
+        ship.setAttribute('data-selected', false);
+    });
+    // Clear styling from board
+    board.querySelectorAll('div').forEach(cell => {
+        removeClass(cell, 'selected');
+    });
+}
+
+export function removeShipDisplay(ships) {
+     ships.forEach(ship => {
+        if (ship.dataset.selected === 'true') {
+            // Hide the ship from display
+            ship.style.display = 'none';
+            // Update data-selected attribute to be false
+            ship.setAttribute('data-selected', false);
+            // Remove selected class from all cells (ship's children)
+            ship.childNodes.forEach(cell => cell.classList.remove('selected'));
+        }
     });
 }
 

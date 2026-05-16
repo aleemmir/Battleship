@@ -33,7 +33,7 @@ function generateBoard() {
 function generateShips() {
     const shipsContainer = document.getElementById('ships');
 
-    const shipLengths = [4, 3, 3, 2, 2, 2, 1, 1, 1, 1];
+    const shipLengths = [5, 4, 3, 3, 2];
 
     shipLengths.forEach(shipLength => {
 
@@ -54,7 +54,7 @@ function generateShips() {
 export function clearBoard(player, board, ships) {
     // Clear grid
     player.gameBoard.clearGrid();
-    removeShipDisplay(ships);
+
     // Unhide all ships and update the data-selected attribute to false
     ships.forEach(ship => {
         ship.removeAttribute('style');

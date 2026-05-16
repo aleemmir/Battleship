@@ -49,6 +49,7 @@ body, body > div {
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
+    width: 25rem;
     row-gap: 1rem;
     column-gap: 1.5rem;
 }

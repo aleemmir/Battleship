@@ -8,7 +8,10 @@ export function startGame() {
     form.addEventListener("submit", (e) => {
         e.preventDefault();
         const userName = document.getElementById("username");
-        displayBoardSetup();
-        setupGame(userName);
+        //displayBoardSetup();
+        //setupGame(userName);
     });
+
+    displayBoardSetup();
+    setupGame('Steve');
 }

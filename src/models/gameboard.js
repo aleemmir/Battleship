@@ -48,6 +48,6 @@ export class Gameboard {
         // Clear ships Array
         this.ships = [];
         // Clear board
-        this.grid.fill(null);
+        this.grid.forEach(row => row.fill(null));
     }
 }

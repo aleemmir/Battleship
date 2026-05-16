@@ -1,9 +1,7 @@
-import { setupGame } from "./ui/eventHandler.js";
-import { displayUserBoard } from "./ui/display.js";
+import { startGame } from "./event-handler/control.js";
 
 document.addEventListener("DOMContentLoaded", () => {
-    displayUserBoard();
-    setupGame();
+    startGame();
 });
 
 

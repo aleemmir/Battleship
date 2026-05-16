@@ -1,8 +1,20 @@
 import { Player } from "../models/player.js";
 
-export function displayUserBoard() {
+export function displayBoardSetup() {
+    removeUsernameDisplay();
+    showSetupDisplay();
     generateBoard();
     generateShips();
+}
+
+function removeUsernameDisplay() {
+    const usernameForm = document.getElementById('username-form');
+    usernameForm.style.display = 'none';
+}
+
+function showSetupDisplay() {
+    const setupGame = document.getElementById('setup-game');
+    setupGame.style.display = 'flex';
 }
 
 function generateBoard() {
@@ -29,6 +41,7 @@ function generateShips() {
         ship.classList.add("ship");
         ship.setAttribute("data-length", shipLength);
         ship.setAttribute('data-selected', false);
+        ship.setAttribute('data-placed', false);
         shipsContainer.appendChild(ship);
 
         for (let i = 0; i < shipLength; i++) {
@@ -54,17 +67,15 @@ export function clearBoard(player, board, ships) {
     });
 }
 
-export function removeShipDisplay(ships) {
-     ships.forEach(ship => {
-        if (ship.dataset.selected === 'true') {
-            // Hide the ship from display
-            ship.style.display = 'none';
-            // Update data-selected attribute to be false
-            ship.setAttribute('data-selected', false);
-            // Remove selected class from all cells (ship's children)
-            ship.childNodes.forEach(cell => cell.classList.remove('selected'));
-        }
-    });
+export function removeShipDisplay(ship) {
+    if (ship.dataset.selected === 'true') {
+        // Hide the ship from display
+        ship.style.display = 'none';
+        // Update data-selected attribute to be false
+        ship.setAttribute('data-selected', false);
+        // Remove selected class from all cells (ship's children)
+        ship.childNodes.forEach(cell => cell.classList.remove('selected'));
+    }
 }
 
 export function renderHoverEffect(placement, callback) {

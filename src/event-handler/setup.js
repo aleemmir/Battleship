@@ -1,23 +1,7 @@
 import { Player } from "../models/player.js";
-import { removeShipDisplay, clearBoard, renderHoverEffect, addClass, removeClass } from "./display.js";
+import { displayBoardSetup, removeShipDisplay, clearBoard, renderHoverEffect, addClass, removeClass } from "../display/displaySetup.js";
 
-export function submitUserName() {
-    const form = document.getElementById("username-form");
-    form.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const userName = document.getElementById("username");
-        return userName.value;
-    });
-}
-
-export function startGame() {
-    const userName = submitUserName();
-    const user = new Player(userName, "human");
-    console.log(user);
-}
-
-export function setupGame() {
-    const userName = 'Steve';
+export function setupGame(userName) {
     const user = new Player(userName, "human");
 
     const board = document.getElementById('initial-board');
@@ -45,12 +29,12 @@ function selectShip(player, board, ships) {
                 cell.classList.add('selected');
             }
             const dir = getCurrentDirection();
-            renderPlacedShips(player, board, ships, dir);
+            renderPlacedShips(player, board, ship, dir);
         });
     });
 }
 
-function renderPlacedShips(player, board, ships, dir) {
+function renderPlacedShips(player, board, ship, dir) {
     // get selected ship and its length
     let selectedShip = document.querySelector('[data-selected=true]');
     let shipLength = Number(selectedShip.getAttribute('data-length'));
@@ -80,12 +64,15 @@ function renderPlacedShips(player, board, ships, dir) {
             const placed = player.gameBoard.placeShips(shipLength, row, col, dir[0], dir[1]);
             if (!placed) return;
 
+            // Mark current ship as placed
+            ship.setAttribute('data-placed', true);
+
             // Clean up all event listeners once the ship is placed
             cellHandlers.forEach(({ cell, mouseenter, mouseleave, click}) => {
                 cell.removeEventListener('mouseenter', mouseenter);
                 cell.removeEventListener('mouseleave', mouseleave);
                 cell.removeEventListener('click', click);
-                removeShipDisplay(ships);
+                removeShipDisplay(ship);
             });
         }
         // Add back event listeners for new cell;

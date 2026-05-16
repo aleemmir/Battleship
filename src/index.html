@@ -11,27 +11,37 @@
 
     <h1 id="title">Battleship</h1>
 
-    <form id="username-form" hidden>
+    <form id="username-form">
         <input id="username" type="text" placeholder="Enter your name" value="Steve" required>
         <input type="submit" value="Submit">
     </form>
 
-    <div id="start-game">
+    <div id="setup-game">
         <div id="ships"></div>
-        <div>
+
+        <div id="direction">
             <h3>Direction:</h3>
 
-            <input type="radio" name="direction" id="horizontal" value="[0, 1]" checked>
-            <label for="horizontal">Horizontal</label>
+            <div>
+                <input type="radio" name="direction" id="horizontal" value="[0, 1]" checked>
+                <label for="horizontal">Horizontal</label>
+            </div>
             
-            <input type="radio" name="direction" id="vertical" value="[1, 0]">
-            <label for="vertical">Vertical</label>
+            <div>
+                <input type="radio" name="direction" id="vertical" value="[1, 0]">
+                <label for="vertical">Vertical</label>
+            </div>
         </div>
 
         <div id="initial-board"></div>
 
+        <div>
+            <button id="clear-btn">Clear</button>
+            <button id="start-btn" hidden>Start</button>
+        </div>
+
     </div>
     
-    <div><button id="clear-btn">Clear</button></div>
+    
 </body>
 </html>

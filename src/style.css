@@ -15,14 +15,17 @@ body {
     height: 100vh;
 }
 
+body, body > div {
+    row-gap: 30px;
+}
+
 #title {
     margin-top: 2rem;
-    margin-bottom: 2rem;
     font-size: 2.5rem;
 }
 
 #username-form {
-    display: hidden;
+    display: flex;
     justify-content: center;
     align-items: center;
     margin-top: 5rem;
@@ -32,12 +35,12 @@ body {
     font-size: 1.5rem;
 }
 
-#start-game {
-    display: flex;
+/* Display flex during setup phase */
+#setup-game {
+    display: none;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 1rem;
     width: 35rem;
 }
 
@@ -46,12 +49,12 @@ body {
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
+    row-gap: 1rem;
     column-gap: 1.5rem;
 }
 
 .ship {
     display: flex;
-    margin-top: 1rem;  
 }
 
 .ship > div {
@@ -60,10 +63,16 @@ body {
     height: var(--cell-size);
 }
 
+#direction {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px
+}
+
 #initial-board {
     display: grid;
     grid-template-columns: repeat(10, var(--cell-size));
-    margin-top: 1rem;
 }
 
 #initial-board > div {

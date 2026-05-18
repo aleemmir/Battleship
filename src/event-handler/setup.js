@@ -1,5 +1,6 @@
 import { Player } from "../models/player.js";
 import { displayBoardSetup, removeShipDisplay, clearBoard, renderHoverEffect, addClass, removeClass } from "../display/displaySetup.js";
+import { saveSelectedCells } from "../services/setupStorage.js";
 
 export function setupGame(userName) {
     const user = new Player(userName, "human");
@@ -60,6 +61,10 @@ function renderPlacedShips(player, board, ships, ship, dir) {
             const col = Number(cell.getAttribute('data-col'));
             const placed = player.gameBoard.placeShips(shipLength, row, col, dir[0], dir[1]);
             if (!placed) return;
+
+            // save ship to local storage
+            saveSelectedCells();
+            console.log(localStorage);
 
             // Mark current ship as placed and check if every ship is placed
             ship.setAttribute('data-placed', true);

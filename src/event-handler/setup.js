@@ -16,9 +16,6 @@ export function setupGame(userName) {
 }
 
 function selectShip(player, board, ships) {
-    // Remove selected from all cells in every ship
-    //removeShipDisplay(ships);
-
     ships.forEach(ship => {
         ship.addEventListener('click', () => {
             // Update current ship to selected
@@ -29,12 +26,12 @@ function selectShip(player, board, ships) {
                 cell.classList.add('selected');
             }
             const dir = getCurrentDirection();
-            renderPlacedShips(player, board, ship, dir);
+            renderPlacedShips(player, board, ships, ship, dir);
         });
     });
 }
 
-function renderPlacedShips(player, board, ship, dir) {
+function renderPlacedShips(player, board, ships, ship, dir) {
     // get selected ship and its length
     let selectedShip = document.querySelector('[data-selected=true]');
     let shipLength = Number(selectedShip.getAttribute('data-length'));
@@ -64,8 +61,13 @@ function renderPlacedShips(player, board, ship, dir) {
             const placed = player.gameBoard.placeShips(shipLength, row, col, dir[0], dir[1]);
             if (!placed) return;
 
-            // Mark current ship as placed
+            // Mark current ship as placed and check if every ship is placed
             ship.setAttribute('data-placed', true);
+            const result = isEveryShipPlaced(ships);
+            if (result) {
+                const startBtn = document.getElementById('start-btn');
+                startBtn.removeAttribute('hidden');
+            }
 
             // Clean up all event listeners once the ship is placed
             cellHandlers.forEach(({ cell, mouseenter, mouseleave, click}) => {
@@ -75,6 +77,7 @@ function renderPlacedShips(player, board, ship, dir) {
                 removeShipDisplay(ship);
             });
         }
+        
         // Add back event listeners for new cell;
         cell.addEventListener('mouseenter', mouseenter);
         cell.addEventListener('mouseleave', mouseleave);
@@ -83,6 +86,15 @@ function renderPlacedShips(player, board, ship, dir) {
         cellHandlers.push({ cell, mouseenter, mouseleave, click });
     });
 }
+
+function isEveryShipPlaced(ships) {
+    for (let i = 0; i < ships.length; i++) {
+        if (ships[i].dataset.placed === "false") {
+            return false;
+        }
+    }
+    return true;
+} 
 
 // Helper for select ships
 function getCurrentDirection() {

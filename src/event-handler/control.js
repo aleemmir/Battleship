@@ -11,7 +11,6 @@ export function startGame() {
         //displayBoardSetup();
         //setupGame(userName);
     });
-
     displayBoardSetup();
     setupGame('Steve');
 }

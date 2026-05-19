@@ -71,12 +71,12 @@ body, body > div {
     gap: 20px
 }
 
-#initial-board {
+#board {
     display: grid;
     grid-template-columns: repeat(10, var(--cell-size));
 }
 
-#initial-board > div {
+#board > div {
     border: 1px solid black;
     width: var(--cell-size);
     height: var(--cell-size);

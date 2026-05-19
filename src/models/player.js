@@ -22,6 +22,9 @@ export class Player {
     youWin() {
         return this.opponent.gameBoard.ships.every(ship => ship.isSunk());
     }
-    // generate computer attack
+    // Generate Computer move
+    
 }
+
+// generate computer attack
 

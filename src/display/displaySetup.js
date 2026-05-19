@@ -18,7 +18,7 @@ function showSetupDisplay() {
 }
 
 function generateBoard() {
-    const container = document.getElementById('initial-board');
+    const container = document.getElementById('board');
     for (let i = 0; i < 10; i++) {
         for (let j = 0; j < 10; j++) {
             const div = document.createElement('div');
@@ -49,6 +49,13 @@ function generateShips() {
             ship.appendChild(div);
         }
     });
+
+    // Give each ship a number
+    const ships = shipsContainer.querySelectorAll('.ship');
+    for (let i = 0; i < ships.length; i++) {
+        let ship = ships[i];
+        ship.setAttribute('data-number', i+1);
+    }
 }
 
 export function clearBoard(player, board, ships) {
@@ -76,6 +83,18 @@ export function removeShipDisplay(ship) {
         // Remove selected class from all cells (ship's children)
         ship.childNodes.forEach(cell => cell.classList.remove('selected'));
     }
+}
+
+export function renderStartBtn(result) {
+    if (result) {
+        const startBtn = document.getElementById('start-btn');
+        startBtn.removeAttribute('hidden');
+    }
+}
+
+export function hideDirectionDiv() {
+    const directionDiv = document.getElementById('direction');
+    directionDiv.style.display = 'none';
 }
 
 export function renderHoverEffect(placement, callback) {

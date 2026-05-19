@@ -1,22 +1,33 @@
 import { Player } from "../models/player.js";
-import { displayBoardSetup, removeShipDisplay, clearBoard, renderHoverEffect, addClass, removeClass } from "../display/displaySetup.js";
-import { saveSelectedCells } from "../services/setupStorage.js";
+import { displayBoardSetup, removeShipDisplay, clearBoard, renderStartBtn, hideDirectionDiv, renderHoverEffect, addClass, removeClass } from "../display/displaySetup.js";
+import { saveSetupToLocalStorage, restoreSetupFromLocalStorage, removeSetupFromLocalStorage } from "../services/setupStorage.js";
 
 export function setupGame(userName) {
     const user = new Player(userName, "human");
 
-    const board = document.getElementById('initial-board');
+    const board = document.getElementById('board');
     const ships = document.querySelectorAll('.ship');
 
     const clearBtn = document.getElementById('clear-btn');
     clearBtn.addEventListener('click', () => {
-        clearBoard(user, board, ships);
+        removeSetupFromLocalStorage();
     });
 
-    selectShip(user, board, ships);
+    let placements = []; // Store ship placements for local storage
+
+    restoreSetupFromLocalStorage(user);
+
+    const result = isEveryShipPlaced(ships);
+    if (result) {
+        renderStartBtn(result);
+        hideDirectionDiv();
+    }
+        
+
+    selectShip(user, board, ships, placements);
 }
 
-function selectShip(player, board, ships) {
+function selectShip(player, board, ships, placements) {
     ships.forEach(ship => {
         ship.addEventListener('click', () => {
             // Update current ship to selected
@@ -27,12 +38,12 @@ function selectShip(player, board, ships) {
                 cell.classList.add('selected');
             }
             const dir = getCurrentDirection();
-            renderPlacedShips(player, board, ships, ship, dir);
+            renderPlacedShips(player, board, ships, ship, dir, placements);
         });
     });
 }
 
-function renderPlacedShips(player, board, ships, ship, dir) {
+function renderPlacedShips(player, board, ships, ship, dir, placements) {
     // get selected ship and its length
     let selectedShip = document.querySelector('[data-selected=true]');
     let shipLength = Number(selectedShip.getAttribute('data-length'));
@@ -44,10 +55,10 @@ function renderPlacedShips(player, board, ships, ship, dir) {
         const mouseenter = () => {
             const row = Number(cell.getAttribute('data-row'));
             const col = Number(cell.getAttribute('data-col'));
-            const placement = player.gameBoard.validatePlacement(shipLength, row, col, dir[0], dir[1]);
-            if (!placement) return;
-            lastPlacement = placement;
-            renderHoverEffect(placement, addClass);
+            const validCells = player.gameBoard.validatePlacement(shipLength, row, col, dir[0], dir[1]);
+            if (!validCells) return;
+            lastPlacement = validCells;
+            renderHoverEffect(validCells, addClass);
         }
 
         const mouseleave = () => {
@@ -62,18 +73,19 @@ function renderPlacedShips(player, board, ships, ship, dir) {
             const placed = player.gameBoard.placeShips(shipLength, row, col, dir[0], dir[1]);
             if (!placed) return;
 
-            // save ship to local storage
-            saveSelectedCells();
-            console.log(localStorage);
-
             // Mark current ship as placed and check if every ship is placed
             ship.setAttribute('data-placed', true);
             const result = isEveryShipPlaced(ships);
             if (result) {
                 const startBtn = document.getElementById('start-btn');
                 startBtn.removeAttribute('hidden');
+                hideDirectionDiv();
             }
 
+            // save players's class, board and ship's displayer to local storage
+            placements.push({ length: shipLength, startRow: row, startCol: col, rowDir: dir[0], colDir: dir[1] });
+            saveSetupToLocalStorage(placements);
+            
             // Clean up all event listeners once the ship is placed
             cellHandlers.forEach(({ cell, mouseenter, mouseleave, click}) => {
                 cell.removeEventListener('mouseenter', mouseenter);

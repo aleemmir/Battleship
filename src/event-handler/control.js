@@ -1,7 +1,10 @@
 import { submitUserName } from "./userInformation.js";
 import { Player } from "../models/player.js";
 import { displayBoardSetup } from "../display/displaySetup.js";
+import { displayGame } from "../display/displayGameplay.js";
 import { setupGame } from "./setup.js";
+import { playGame, createComputerBoard } from "./gameplay.js";
+import { saveComputersBoardSetup } from "../services/gameplayStorage.js";
 
 export function startGame() {
     const form = document.getElementById("username-form");
@@ -11,6 +14,21 @@ export function startGame() {
         //displayBoardSetup();
         //setupGame(userName);
     });
-    displayBoardSetup();
-    setupGame('Steve');
+    const user = new Player('Steve', "human");
+    const computer = new Player('CPU', 'computer');
+
+    displayBoardSetup(user);
+    setupGame(user);
+
+
+    const startBtn = document.getElementById('start-btn');
+    startBtn.addEventListener('click', () => {
+        //displayGame();
+        
+    });
+
+    createComputerBoard(computer);
+
+    displayGame(computer);
+    playGame(user, computer);
 }

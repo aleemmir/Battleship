@@ -1,11 +1,8 @@
-import { Player } from "../models/player.js";
-import { displayBoardSetup, removeShipDisplay, clearBoard, renderStartBtn, hideDirectionDiv, renderHoverEffect, addClass, removeClass } from "../display/displaySetup.js";
+import { removeShipDisplay, clearBoard, renderStartBtn, hideDirectionDiv, renderHoverEffect, addClass, removeClass } from "../display/displaySetup.js";
 import { saveSetupToLocalStorage, restoreSetupFromLocalStorage, removeSetupFromLocalStorage } from "../services/setupStorage.js";
 
-export function setupGame(userName) {
-    const user = new Player(userName, "human");
-
-    const board = document.getElementById('board');
+export function setupGame(user) {
+    const board = document.getElementById('user-board');
     const ships = document.querySelectorAll('.ship');
 
     const clearBtn = document.getElementById('clear-btn');
@@ -27,7 +24,7 @@ export function setupGame(userName) {
     selectShip(user, board, ships, placements);
 }
 
-function selectShip(player, board, ships, placements) {
+function selectShip(user, board, ships, placements) {
     ships.forEach(ship => {
         ship.addEventListener('click', () => {
             // Update current ship to selected
@@ -38,12 +35,12 @@ function selectShip(player, board, ships, placements) {
                 cell.classList.add('selected');
             }
             const dir = getCurrentDirection();
-            renderPlacedShips(player, board, ships, ship, dir, placements);
+            renderPlacedShips(user, board, ships, ship, dir, placements);
         });
     });
 }
 
-function renderPlacedShips(player, board, ships, ship, dir, placements) {
+function renderPlacedShips(user, board, ships, ship, dir, placements) {
     // get selected ship and its length
     let selectedShip = document.querySelector('[data-selected=true]');
     let shipLength = Number(selectedShip.getAttribute('data-length'));
@@ -55,7 +52,7 @@ function renderPlacedShips(player, board, ships, ship, dir, placements) {
         const mouseenter = () => {
             const row = Number(cell.getAttribute('data-row'));
             const col = Number(cell.getAttribute('data-col'));
-            const validCells = player.gameBoard.validatePlacement(shipLength, row, col, dir[0], dir[1]);
+            const validCells = user.gameBoard.validatePlacement(shipLength, row, col, dir[0], dir[1]);
             if (!validCells) return;
             lastPlacement = validCells;
             renderHoverEffect(validCells, addClass);
@@ -70,7 +67,7 @@ function renderPlacedShips(player, board, ships, ship, dir, placements) {
         const click = () => {
             const row = Number(cell.getAttribute('data-row'));
             const col = Number(cell.getAttribute('data-col'));
-            const placed = player.gameBoard.placeShips(shipLength, row, col, dir[0], dir[1]);
+            const placed = user.gameBoard.placeShips(shipLength, row, col, dir[0], dir[1]);
             if (!placed) return;
 
             // Mark current ship as placed and check if every ship is placed

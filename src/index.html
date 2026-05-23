@@ -16,7 +16,7 @@
         <input type="submit" value="Submit">
     </form>
 
-    <div id="setup-game">
+    <div id="game">
         <div id="ships"></div>
 
         <div id="direction">
@@ -33,8 +33,18 @@
             </div>
         </div>
 
-        <div id="board"></div>
-
+        <div id="boards">
+            <div id="user">
+                <h1 class="board-name">Your Board</h1>
+                <div id="user-board"></div>
+            </div>
+                
+            <div id="computer">
+                <h1 class="board-name">Computer's Board</h1>
+                <div id="computer-board"></div>
+            </div>
+        </div>
+        
         <div>
             <button id="clear-btn">Clear</button>
             <button id="start-btn" hidden>Start</button>

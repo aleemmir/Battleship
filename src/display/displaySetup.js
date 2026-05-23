@@ -1,10 +1,8 @@
-import { Player } from "../models/player.js";
-
-export function displayBoardSetup() {
+export function displayBoardSetup(player) {
     removeUsernameDisplay();
     showSetupDisplay();
     generateBoard();
-    generateShips();
+    generateShips(player);
 }
 
 function removeUsernameDisplay() {
@@ -13,12 +11,12 @@ function removeUsernameDisplay() {
 }
 
 function showSetupDisplay() {
-    const setupGame = document.getElementById('setup-game');
+    const setupGame = document.getElementById('game');
     setupGame.style.display = 'flex';
 }
 
-function generateBoard() {
-    const container = document.getElementById('board');
+export function generateBoard(attribute) {
+    const container = document.getElementById('user-board');
     for (let i = 0; i < 10; i++) {
         for (let j = 0; j < 10; j++) {
             const div = document.createElement('div');
@@ -30,10 +28,10 @@ function generateBoard() {
     }
 }
 
-function generateShips() {
+function generateShips(player) {
     const shipsContainer = document.getElementById('ships');
 
-    const shipLengths = [5, 4, 3, 3, 2];
+    const shipLengths = player.ships();
 
     shipLengths.forEach(shipLength => {
 

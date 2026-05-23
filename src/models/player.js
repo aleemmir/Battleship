@@ -10,6 +10,9 @@ export class Player {
     setOppenent(player) {
         this.opponent = player;
     }
+    ships() {
+        return [5, 4, 3, 3, 2];
+    }
     // Release the battle ships
     releaseShip(length, startRow, startCol, rowDir, colDir) {
         this.gameBoard.placeShips(length, startRow, startCol, rowDir, colDir);
@@ -22,8 +25,23 @@ export class Player {
     youWin() {
         return this.opponent.gameBoard.ships.every(ship => ship.isSunk());
     }
-    // Generate Computer move
-    
+    // Generate Computer board
+    generateComputerBoard() {
+        const shipLengths = this.ships();
+
+        shipLengths.forEach(shipLength => {
+            let placed = false;
+
+            while (!placed) {
+                let startRow = Math.floor(Math.random() * 10);
+                let startCol = Math.floor(Math.random() * 10);
+                let dir = Math.random() < 0.5 ? [1, 0] : [0, 1];
+
+                const ship = this.gameBoard.placeShips(shipLength, startRow, startCol, dir[0], dir[1]);
+                if (ship) placed = true;
+            }
+        });
+    }
 }
 
 // generate computer attack

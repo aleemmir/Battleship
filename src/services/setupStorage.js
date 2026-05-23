@@ -38,8 +38,8 @@ function restoreUsersBoardSetup(player) {
 // Selected Cells
 
 function saveSelectedCells() {
-    const board = document.getElementById('board');
-    const selected = [...board.querySelectorAll('.selected')].map(div => div.dataset.cell);
+    const userBoard = document.getElementById('user-board');
+    const selected = [...userBoard.querySelectorAll('.selected')].map(div => div.dataset.cell);
     if (selected.length > 0) 
         localStorage.setItem('selectedCells', JSON.stringify(selected));
 }

@@ -19,11 +19,18 @@ export class Player {
     }
     // Attack
     attackShip(row, col) {
-        return this.opponent.gameBoard.recieveAttack(row, col);
+        return this.opponent.gameBoard.receiveAttack(row, col);
     }
     // check winner
     youWin() {
         return this.opponent.gameBoard.ships.every(ship => ship.isSunk());
+    }
+    // generate computer attack
+    generateComputerAttack() {
+        const randomRow = Math.floor(Math.random() * 10);
+        const randomCol = Math.floor(Math.random() * 10);
+        this.opponent.gameBoard.receiveAttack(randomRow, randomCol);
+        return [randomRow, randomCol];
     }
     // Generate Computer board
     generateComputerBoard() {

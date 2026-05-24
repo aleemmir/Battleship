@@ -36,7 +36,7 @@ export class Gameboard {
         return ship;
     }
     
-    recieveAttack(row, col) {
+    receiveAttack(row, col) {
         const ship = this.grid[row][col];
         if (ship)
             ship.hit();

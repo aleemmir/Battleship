@@ -1,9 +1,10 @@
 import { submitUserName } from "./userInformation.js";
 import { Player } from "../models/player.js";
 import { displayBoardSetup } from "../display/displaySetup.js";
+import { displayComputerBoard } from "../display/displayComputerBoard.js";
 import { displayGame } from "../display/displayGameplay.js";
 import { setupGame } from "./setup.js";
-import { playGame, createComputerBoard } from "./gameplay.js";
+import { playGame, placeComputerShips } from "./gameplay.js";
 import { saveComputersBoardSetup } from "../services/gameplayStorage.js";
 
 export function startGame() {
@@ -27,8 +28,11 @@ export function startGame() {
         
     });
 
-    createComputerBoard(computer);
+    displayComputerBoard();
+
+    placeComputerShips(computer);
 
     displayGame(computer);
+
     playGame(user, computer);
 }

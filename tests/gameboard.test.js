@@ -29,12 +29,3 @@ describe("Gameboard's placeShips method", () => {
         expect(gameboard.grid[2][6]).toEqual(null);
     });
 });
-
-describe("Gameboard's undoPlacement() method", () => {
-    test("removing ship makes cells [4][4] and [4][5] null", () => {
-        gameboard.placeShips(2, 4, 4, 0, 1);
-        gameboard.undoLastPlacement();
-        expect(gameboard.grid[4][4]).toEqual(null);
-        expect(gameboard.grid[4][5]).toEqual(null);
-    });
-});

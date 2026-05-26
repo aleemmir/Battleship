@@ -6,7 +6,7 @@ export class Gameboard {
         // Create a 2D 10 x 10 filled with null
         this.grid = Array.from({ length: size}, () => Array(size).fill(null));
         this.ships = [];
-        this.missedAttacks = [];
+        this.usedAttacks = [];
     }
 
     validatePlacement(length, startRow, startCol, rowDir, colDir) {
@@ -38,10 +38,10 @@ export class Gameboard {
     
     receiveAttack(row, col) {
         const ship = this.grid[row][col];
-        if (ship)
+        if (ship) {
             ship.hit();
-        else
-            this.missedAttacks.push([row, col]);
+        }
+        this.usedAttacks.push(`${row},${col}`);
     }
 
     clearGrid() {

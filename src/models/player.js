@@ -29,9 +29,27 @@ export class Player {
     generateComputerAttack() {
         const randomRow = Math.floor(Math.random() * 10);
         const randomCol = Math.floor(Math.random() * 10);
-        this.opponent.gameBoard.receiveAttack(randomRow, randomCol);
-        return [randomRow, randomCol];
+
+        return this.verifyAttack(randomRow, randomCol);
     }
+    cpuAttackAfterHit(r, c) {
+        // Get cells around hit cell
+        const cells = [[r-1, c], [r+1, c], [r, c-1], [r, c+1]];
+        const nextTarget = cells[Math.floor(Math.random() * cells.length)];
+
+        return this.verifyAttack(nextTarget[0], nextTarget[1]);
+    }
+    verifyAttack(r, c) {
+        const usedMoves = this.opponent.gameBoard.usedAttacks;
+        if (usedMoves.includes(`${r},${c}`)) {
+            console.log('true');
+            return false;
+        }
+    
+        this.opponent.gameBoard.receiveAttack(r, c);
+        return [r, c];
+    }
+
     // Generate Computer board
     generateComputerBoard() {
         const shipLengths = this.ships();

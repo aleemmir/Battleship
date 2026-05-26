@@ -1,4 +1,4 @@
-import { renderComputerShips } from "../display/displayGameplay.js";
+import { renderComputerShips, styleHover, styleAttack } from "../display/displayGameplay.js";
 import { saveComputersBoardSetup, restoreComputersBoardSetup } from "../services/gameplayStorage.js";
 
 export function playGame(user, computer) {
@@ -20,66 +20,62 @@ export function placeComputerShips(computer) {
     }
 }
 
+
 function placeAttack(user, computer) {
     const computerBoard = document.getElementById('computer-board');
     const userBoard = document.getElementById('user-board');
     const cellHandlers = [];
+    
+     if (computer.youWin() || user.youWin()) return true;
 
     computerBoard.querySelectorAll('div').forEach(cell => {
         const mouseenter = () => {
-            cell.style.backgroundColor = 'yellow';
+            styleHover(computer, cell, 'deepSkyBlue');
         }
 
         const mouseleave = () => {
-            cell.style.backgroundColor = 'white';
+            styleHover(computer, cell, 'white');
         }
 
         const click = () => {
+            // User attacking computer
             const r = Number(cell.getAttribute('data-row'));
             const c = Number(cell.getAttribute('data-col'));
-            
-            user.attackShip(r, c);
-            // Style based on hit or miss
-            if (computer.gameBoard.grid[r][c] !== null)
-                cell.style.backgroundColor = 'lime';
-            else
-                cell.style.backgroundColor = 'red';
 
-            // Style when ship is sunk
-            //if (computer.gameBoard.grid[r][c].isSunk())
-                //styleSunkenShip(computer, r, c);
+            // Ensure user does not click an already used cell
+            if (computer.gameBoard.usedAttacks.includes(`${r},${c}`)) {
+                return true;
+            }
+
+            user.attackShip(r, c);
+            styleAttack(computer, cell, r, c);
 
             // Computer attacking user
             setTimeout(() => {
-                 const hitCell = computer.generateComputerAttack();
+
+                let hitCell = computer.generateComputerAttack();
+
+                while (!hitCell) {
+                    console.log('hi');
+                    hitCell = computer.generateComputerAttack();
+                }
+
                 const hitRow = hitCell[0];
                 const hitCol = hitCell[1];
 
                 const div = userBoard.querySelector(`[data-cell="${hitRow},${hitCol}"]`);
-                console.log(div);
 
-                if (user.gameBoard.grid[hitRow][hitCol] !== null) 
-                    div.style.backgroundColor = 'lime';
-                else
-                    div.style.backgroundColor = 'red';
-            }, 800);
-
-           
+                styleAttack(user, div, hitRow, hitCol);
+            },);
         }
 
-        //cell.addEventListener('mouseenter', mouseenter);
-        //cell.addEventListener('mouseleave', mouseleave);
+        cell.addEventListener('mouseenter', mouseenter);
+        cell.addEventListener('mouseleave', mouseleave);
         cell.addEventListener('click', click);
 
-        cellHandlers.push({ cell, click });
+        cellHandlers.push({ cell, mouseenter, mouseleave, click });
     })
 }
 
-function styleAttack() {
 
-}
-
-export function styleSunkenShip(computer, r, c) {
-    const ships = computer.gameBoard.ships;
-}
 

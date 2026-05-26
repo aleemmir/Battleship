@@ -26,14 +26,14 @@ export function renderComputerShips(computer) {
     }
 }
 
-export function styleHover(computer, cell, colour) {
+export function styleHover(computer, cell, callback) {
     const r = cell.getAttribute('data-row');
     const c = cell.getAttribute('data-col');
 
     if (computer.gameBoard.usedAttacks.includes(`${r},${c}`)) 
         return;
     else
-        cell.style.backgroundColor = colour;
+        callback(cell, 'hover');
 }
 
 export function styleAttack(player, element, r, c) {

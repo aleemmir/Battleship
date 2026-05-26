@@ -5,7 +5,6 @@ import { displayComputerBoard } from "../display/displayComputerBoard.js";
 import { displayGame } from "../display/displayGameplay.js";
 import { setupGame } from "./setup.js";
 import { playGame, placeComputerShips } from "./gameplay.js";
-import { saveComputersBoardSetup } from "../services/gameplayStorage.js";
 
 export function startGame() {
     const form = document.getElementById("username-form");

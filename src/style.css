@@ -109,3 +109,7 @@ body, body > div {
 .selected {
     background-color: blue;
 }
+
+.hover {
+    background-color: deepskyblue;
+}

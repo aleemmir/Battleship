@@ -1,5 +1,7 @@
 import { renderComputerShips, styleHover, styleAttack } from "../display/displayGameplay.js";
-import { saveComputersBoardSetup, restoreComputersBoardSetup } from "../services/gameplayStorage.js";
+import { saveComputersBoardSetup, restoreComputersBoardSetup } from "../services/setupStorage.js";
+import { displayWinner } from "../display/displayWinner.js";
+import { addClass, removeClass } from '../display/displaySetup.js'
 
 export function playGame(user, computer) {
     user.setOppenent(computer);
@@ -14,30 +16,40 @@ export function placeComputerShips(computer) {
 
     if (computerBoard !== null) {
         restoreComputersBoardSetup(computer);
+        console.log(computer);
     } else {
         computer.generateComputerBoard();
         saveComputersBoardSetup(computer);
     }
 }
 
+function isGameOver(user, computer) {
+    if (computer.youWin() || user.youWin()) 
+        return true;
+}
 
 function placeAttack(user, computer) {
     const computerBoard = document.getElementById('computer-board');
     const userBoard = document.getElementById('user-board');
     const cellHandlers = [];
-    
-     if (computer.youWin() || user.youWin()) return true;
+    let isPaused = false;
 
     computerBoard.querySelectorAll('div').forEach(cell => {
+        if (isGameOver(user, computer)) return;
+
         const mouseenter = () => {
-            styleHover(computer, cell, 'deepSkyBlue');
+            if (isPaused) return;
+            styleHover(computer, cell, addClass);
         }
 
         const mouseleave = () => {
-            styleHover(computer, cell, 'white');
+            if (isPaused) return;
+            styleHover(computer, cell, removeClass);
         }
 
         const click = () => {
+            if (isPaused) return;
+
             // User attacking computer
             const r = Number(cell.getAttribute('data-row'));
             const c = Number(cell.getAttribute('data-col'));
@@ -49,6 +61,11 @@ function placeAttack(user, computer) {
 
             user.attackShip(r, c);
             styleAttack(computer, cell, r, c);
+
+            isPaused = true;
+
+            // If user wins return before running computer move
+            if (user.youWin()) return;
 
             // Computer attacking user
             setTimeout(() => {
@@ -66,7 +83,9 @@ function placeAttack(user, computer) {
                 const div = userBoard.querySelector(`[data-cell="${hitRow},${hitCol}"]`);
 
                 styleAttack(user, div, hitRow, hitCol);
-            },);
+
+                isPaused = false;
+            },800);
         }
 
         cell.addEventListener('mouseenter', mouseenter);

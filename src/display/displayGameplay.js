@@ -39,12 +39,12 @@ export function styleHover(computer, cell, callback) {
 export function styleAttack(player, element, r, c) {
     // Hit or miss
     if (player.gameBoard.grid[r][c] !== null) {
-        element.style.backgroundColor = 'lime';
+        element.classList.add('hit');
         // Style when ship is sunk
         if (player.gameBoard.grid[r][c].isSunk())
             styleSunkedShip(player, r, c);
     } else {
-        element.style.backgroundColor = 'red';
+        element.classList.add('miss');
     }
 }
 
@@ -57,7 +57,7 @@ function styleSunkedShip(player, r, c) {
 
     sunkenCells.forEach(cell => {
         const div = board.querySelector(`[data-cell="${cell[0]},${cell[1]}"]`);
-        div.style.backgroundColor = 'yellow';
+        div.classList.add('sunken');
     });
 }
 

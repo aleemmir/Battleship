@@ -1,5 +1,5 @@
 import { removeShipDisplay, clearBoard, renderStartBtn, hideDirectionDiv, renderHoverEffect, addClass, removeClass } from "../display/displaySetup.js";
-import { saveSetupToLocalStorage, restoreSetupFromLocalStorage, removeSetupFromLocalStorage } from "../services/setupStorage.js";
+import { saveSetupToLocalStorage, restoreSetupFromLocalStorage, removeSetupFromLocalStorage, saveComputersBoardSetup, restoreComputersBoardSetup } from "../services/setupStorage.js";
 
 export function setupGame(user) {
     const board = document.getElementById('user-board');
@@ -115,4 +115,16 @@ function getCurrentDirection() {
     const selected = document.querySelector('input[name="direction"]:checked');
     if (selected.value === '[0, 1]') return [0, 1];
     if (selected.value === '[1, 0]') return [1, 0];
+}
+
+export function placeComputerShips(computer) {
+    // Only generate board if 'computerBoard' does not exist in local storage
+    const computerBoard = localStorage.getItem('computerBoard');
+
+    if (computerBoard !== null) {
+        restoreComputersBoardSetup(computer);
+    } else {
+        computer.generateComputerBoard();
+        saveComputersBoardSetup(computer);
+    }
 }

@@ -110,6 +110,18 @@ body, body > div {
     background-color: blue;
 }
 
+.hit {
+    background-color: lime;
+}
+
+.miss {
+    background-color: red;
+}
+
+.sunken {
+    background-color: yellow;
+}
+
 .hover {
     background-color: deepskyblue;
 }

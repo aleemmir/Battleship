@@ -1,13 +1,17 @@
 import { displayGame, styleHover, styleAttack } from "../display/displayGameplay.js";
 import { saveGameToLocalStorage, restoreGameFromLocalStorage, clearSavedGame } from "../services/gameplayStorage.js";
 import { displayWinner } from "../display/displayWinner.js";
-import { addClass, removeClass } from '../display/displaySetup.js'
+import { addClass, removeClass } from '../display/displayPlacedShips.js'
+import { placeComputerShips } from "./placeShips.js";
 
 export function playGame(user, computer) {
+    placeComputerShips(computer);
+
     user.setOppenent(computer);
     computer.setOppenent(user);
 
     restoreGameFromLocalStorage(user, computer);
+    console.log(localStorage);
 
     placeAttack(user, computer);
 }

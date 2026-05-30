@@ -1,38 +1,54 @@
-import { submitUserName } from "./userInformation.js";
 import { Player } from "../models/player.js";
-import { displayBoardSetup } from "../display/displaySetup.js";
-import { displayComputerBoard } from "../display/displayComputerBoard.js";
+import { saveUsername, restoreUsername } from "../services/usernameStorage.js";
+import { displayUsername } from "../display/displayUsername.js";
+import { displayBoardSetup } from "../display/displayPlacedShips.js";
 import { displayGame } from "../display/displayGameplay.js";
-import { setupGame } from "./setup.js";
+import { setupGame } from "./placeShips.js";
 import { playGame } from "./gameplay.js";
-import { placeComputerShips } from "./setup.js";
 
 export function startGame() {
+    // Create game instance
+    const game = gameEvents();
+
+    // Initialize setup
     const form = document.getElementById("username-form");
+
     form.addEventListener("submit", (e) => {
         e.preventDefault();
-        const userName = document.getElementById("username");
-        //displayBoardSetup();
-        //setupGame(userName);
+        const username = document.getElementById('username-input').value;
+        saveUsername(username);
+        game.initializeSetup();
     });
-    const user = new Player('Steve', "human");
-    const computer = new Player('CPU', 'computer');
 
-    displayBoardSetup(user);
-    setupGame(user);
+    if (localStorage.getItem('username') !== null) {
+        game.initializeSetup();
+    }
 
-
+    // Start Game
     const startBtn = document.getElementById('start-btn');
     startBtn.addEventListener('click', () => {
-        //displayGame();
-        
+        game.startGame();
     });
 
-    displayComputerBoard();
+    if (localStorage.getItem('computerBoard') !== null) {
+        game.startGame();
+    }
+}
 
-    placeComputerShips(computer);
+function gameEvents() {
+    const user = new Player(restoreUsername(), 'human');
+    const computer = new Player('computer', 'computer');
 
-    displayGame(computer);
+    const initializeSetup = () => {
+        displayBoardSetup(user);
+        setupGame(user);
+    }
 
-    playGame(user, computer);
+    const startGame = () => {
+        displayUsername(restoreUsername());
+        displayGame();
+        playGame(user, computer);
+    }
+
+    return { initializeSetup, startGame }
 }

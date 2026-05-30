@@ -1,5 +1,6 @@
-import { removeShipDisplay, clearBoard, renderStartBtn, hideDirectionDiv, renderHoverEffect, addClass, removeClass } from "../display/displaySetup.js";
-import { saveSetupToLocalStorage, restoreSetupFromLocalStorage, removeSetupFromLocalStorage, saveComputersBoardSetup, restoreComputersBoardSetup } from "../services/setupStorage.js";
+import { removeShipDisplay, clearBoard, renderStartBtn, hideDirectionDiv, renderHoverEffect, addClass, removeClass } from "../display/displayPlacedShips.js";
+import { saveSetupToLocalStorage, restoreSetupFromLocalStorage, removeSetupFromLocalStorage } from "../services/PlacedShipsStorage.js";
+import { saveComputersBoardSetup, restoreComputersBoardSetup } from "../services/computerBoardStorage.js";
 
 export function setupGame(user) {
     const board = document.getElementById('user-board');
@@ -20,7 +21,6 @@ export function setupGame(user) {
         hideDirectionDiv();
     }
         
-
     selectShip(user, board, ships, placements);
 }
 

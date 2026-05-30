@@ -1,6 +1,7 @@
 export function displayBoardSetup(player) {
     removeUsernameDisplay();
     showSetupDisplay();
+    hideUserName(); // Since there is only one board on the screen
     generateBoard();
     generateShips(player);
 }
@@ -13,6 +14,11 @@ function removeUsernameDisplay() {
 function showSetupDisplay() {
     const setupGame = document.getElementById('game');
     setupGame.style.display = 'flex';
+}
+
+function hideUserName() {
+    const username = document.getElementById('username');
+    username.style.display = 'none';
 }
 
 export function generateBoard(attribute) {

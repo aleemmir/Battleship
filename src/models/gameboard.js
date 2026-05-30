@@ -7,6 +7,12 @@ export class Gameboard {
         this.grid = Array.from({ length: size}, () => Array(size).fill(null));
         this.ships = [];
         this.usedAttacks = [];
+        this.moves = [];
+        for (let i = 0; i < 10; i++) {
+            for (let j = 0; j < 10; j++) {
+                this.moves.push([i, j]);
+            }
+        }
     }
 
     validatePlacement(length, startRow, startCol, rowDir, colDir) {

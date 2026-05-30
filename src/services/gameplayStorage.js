@@ -93,7 +93,6 @@ function restoreAttackedCells(player, board, key) {
 
     attackedCells.forEach(({ cell, state}) => {
         const div = board.querySelector(`[data-cell="${cell}"`);
-        console.log(state);
         if (div) div.classList.add(state);
     });
 }

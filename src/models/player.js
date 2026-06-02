@@ -56,7 +56,6 @@ export class Player {
     cpuAttackAfterHit(cells) {
         const attack = cells[Math.floor(Math.random() * cells.length)];
         const index = cells.indexOf(attack);
-        console.log(cells);
         cells.splice(index, 1);
         return this.launchCpuAttack(attack);
     }

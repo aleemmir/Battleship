@@ -1,13 +1,17 @@
+export function showRestartBtn() {
+    const restartBtn = document.getElementById('restart-btn');
+    restartBtn.style.removeProperty('display');
+} 
+
 export function displayWinner(name) {
     const dialog = document.getElementById('result-dialog');
     setTimeout(() => {
         displayDialogue(dialog);
         showWinner(name);
-    }, 800);
+    }, 2000);
 }
 
 function showWinner(name) {
-    console.log(name);
     const winnerDisplay = document.getElementById('winner');
     winnerDisplay.textContent = `${name} Wins`;
 }
@@ -15,3 +19,4 @@ function showWinner(name) {
 function displayDialogue(dialog) {
     dialog.showModal();
 }
+

@@ -3,7 +3,7 @@ import { saveGameToLocalStorage, restoreGameFromLocalStorage, clearSavedGame, sa
 import { displayWinner } from "../display/displayWinner.js";
 import { addClass, removeClass } from '../display/displayPlacedShips.js'
 import { placeComputerShips } from "./placeShips.js";
-import { isGameOver } from "./winnerDialogue.js";
+import { isGameOver, restoreAndDisplayWinner, determineWinner, winnerDialog } from "./winnerDialog.js";
 import { saveWinner, restoreWinner } from "../services/winnerStorage.js";
 
 export function playGame(user, computer) {
@@ -13,7 +13,7 @@ export function playGame(user, computer) {
     computer.setOppenent(user);
     
     restoreGameFromLocalStorage(user, computer);
-    restoreWinner();
+    restoreAndDisplayWinner();
 
     placeAttack(user, computer);
 }
@@ -21,25 +21,26 @@ export function playGame(user, computer) {
 function placeAttack(user, computer) {
     const computerBoard = document.getElementById('computer-board');
     const userBoard = document.getElementById('user-board');
-    const cellHandlers = [];
     let isPaused = false;
-    
     let cpuHitMoves = restoreCpuHitmoves();
 
     computerBoard.querySelectorAll('div').forEach(cell => {
-        if (isGameOver(user, computer)) return;
+        //if (isGameOver(user, computer)) return;
 
         const mouseenter = () => {
+            if(isGameOver) return;
             if (isPaused) return;
             styleHover(computer, cell, addClass);
         }
 
         const mouseleave = () => {
+            if(isGameOver) return;
             if (isPaused) return;
             styleHover(computer, cell, removeClass);
         }
 
         const click = () => {
+            if(isGameOver) return;
             if (isPaused) return;
 
             styleHover(computer, cell, removeClass);
@@ -55,8 +56,14 @@ function placeAttack(user, computer) {
 
             user.attackShip(r, c);
             styleAttack(computer, cell, r, c, 'computer-board');
-
             saveGameToLocalStorage(user, computer).saveUser(user);
+
+            const userWinner = determineWinner(user, computer);
+            if (userWinner) {
+                saveWinner(userWinner);
+                displayWinner(userWinner);
+                winnerDialog();
+            }
 
             isPaused = true;
 
@@ -75,17 +82,16 @@ function placeAttack(user, computer) {
                 }
 
                 saveCpuHitMoves(cpuHitMoves);
-
                 saveGameToLocalStorage(user, computer).saveComputer(computer);
 
-                isPaused = false;
-
-                // If computer wins
-                if (computer.youWin()) {
-                    saveWinner(computer.name);
-                    displayWinner(computer.name, getWinnerDialog());
-                    return;
+                const computerWinner = determineWinner(user, computer);
+                if (computerWinner) {
+                    saveWinner(computerWinner);
+                    displayWinner(computerWinner);
+                    winnerDialog();
                 }
+
+                isPaused = false;
             },0);
 
             saveGameToLocalStorage(user, computer);
@@ -94,7 +100,5 @@ function placeAttack(user, computer) {
         cell.addEventListener('mouseenter', mouseenter);
         cell.addEventListener('mouseleave', mouseleave);
         cell.addEventListener('click', click);
-
-        cellHandlers.push({ cell, mouseenter, mouseleave, click });
     })
 }

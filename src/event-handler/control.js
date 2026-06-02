@@ -5,7 +5,7 @@ import { displayBoardSetup } from "../display/displayPlacedShips.js";
 import { displayGame } from "../display/displayGameplay.js";
 import { setupGame } from "./placeShips.js";
 import { playGame } from "./gameplay.js";
-import { getWinner } from "./winnerDialogue.js";
+import { restoreAndDisplayWinner, winnerDialog } from "./winnerDialog.js";
 
 export function startGame() {
     // Create game instance
@@ -21,9 +21,8 @@ export function startGame() {
         game.initializeSetup();
     });
 
-    if (localStorage.getItem('username') !== null) {
+    if (localStorage.getItem('username') !== null)
         game.initializeSetup();
-    }
 
     // Start Game
     const startBtn = document.getElementById('start-btn');
@@ -32,7 +31,8 @@ export function startGame() {
     });
 
     // Check for winner
-    if (localStorage.getItem('winner') !== null) game.winner();
+    if (localStorage.getItem('winner') !== null) 
+        game.winner();
 
     if (localStorage.getItem('computerBoard') !== null) {
         game.startGame();
@@ -55,7 +55,8 @@ function gameEvents() {
     }
 
     const winner = () => {
-        getWinner(user, computer);
+        restoreAndDisplayWinner();
+        winnerDialog();
     }
 
     return { initializeSetup, startGame, winner }

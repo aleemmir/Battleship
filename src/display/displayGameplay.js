@@ -26,24 +26,22 @@ export function styleHover(computer, cell, callback) {
         callback(cell, 'hover');
 }
 
-export function styleAttack(player, element, r, c) {
+export function styleAttack(player, element, r, c, boardId) {
     // Hit or miss
     if (player.gameBoard.grid[r][c] !== null) {
         element.classList.add('hit');
         // Style when ship is sunk
-        if (player.gameBoard.grid[r][c].isSunk())
-            styleSunkedShip(player, r, c);
+        if (player.gameBoard.grid[r][c].isSunk()) {
+            styleSunkedShip(player, r, c, boardId);
+        }
     } else {
         element.classList.add('miss');
     }
 }
 
-function styleSunkedShip(player, r, c) {
+function styleSunkedShip(player, r, c, boardId) {
     const sunkenCells = getSunkenCells(player, r, c);
-
-    player = (player === user) ? 'user' : 'computer';
-
-    const board = document.getElementById(`${player}-board`);
+    const board = document.getElementById(boardId);
 
     sunkenCells.forEach(cell => {
         const div = board.querySelector(`[data-cell="${cell[0]},${cell[1]}"]`);

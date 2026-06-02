@@ -25,31 +25,6 @@ export class Player {
     youWin() {
         return this.opponent.gameBoard.ships.every(ship => ship.isSunk());
     }
-    // generate computer attack
-    generateComputerAttack() {
-        const randomRow = Math.floor(Math.random() * 10);
-        const randomCol = Math.floor(Math.random() * 10);
-
-        return this.verifyAttack(randomRow, randomCol);
-    }
-    cpuAttackAfterHit(r, c) {
-        // Get cells around hit cell
-        const cells = [[r-1, c], [r+1, c], [r, c-1], [r, c+1]];
-        const nextTarget = cells[Math.floor(Math.random() * cells.length)];
-
-        return this.verifyAttack(nextTarget[0], nextTarget[1]);
-    }
-    verifyAttack(r, c) {
-        const usedMoves = this.opponent.gameBoard.usedAttacks;
-        if (usedMoves.includes(`${r},${c}`)) {
-            console.log('true');
-            return false;
-        }
-    
-        this.opponent.gameBoard.receiveAttack(r, c);
-        return [r, c];
-    }
-
     // Generate Computer board
     generateComputerBoard() {
         const shipLengths = this.ships();
@@ -67,7 +42,58 @@ export class Player {
             }
         });
     }
+    // Computer Attack algorithm
+    generateComputerAttack(cpuHitMoves) {
+        const moves = this.gameBoard.moves;
+        // If hit, guess cells around hit cell
+        if (cpuHitMoves.length > 0) {
+            return this.cpuAttackAfterHit(cpuHitMoves);
+        } else {
+            const randomMove = moves[Math.floor(Math.random() * moves.length)];
+            return this.launchCpuAttack(randomMove);
+        } 
+    }
+    cpuAttackAfterHit(cells) {
+        const attack = cells[Math.floor(Math.random() * cells.length)];
+        const index = cells.indexOf(attack);
+        console.log(cells);
+        cells.splice(index, 1);
+        return this.launchCpuAttack(attack);
+    }
+    launchCpuAttack(move) {
+        // Convert move string back to array of numbers
+        const arr = move.split(',').map(Number);
+
+        const moves = this.gameBoard.moves;
+        const index = moves.indexOf(move);
+        if (index !== -1) moves.splice(index, 1);
+
+        this.opponent.gameBoard.receiveAttack(arr[0], arr[1]);
+        return [arr[0], arr[1]];
+    }
+    getCellsAfterHit(cpuHitMoves, r, c) {
+        // Get cells around hit cell
+        const possibleCells = this.determineCells(cpuHitMoves, r, c);
+
+        possibleCells.forEach(cell => {
+            if (this.gameBoard.moves.includes(cell)) {
+                cpuHitMoves.push(cell);
+            }
+        });
+        return cpuHitMoves;
+    }
+    determineCells(cpuHitMoves, r, c) {
+        let possibleCells = [];
+        const board = this.opponent.gameBoard.grid;
+        // If cell on right or left is hit, guess along column
+        if (board[r][c+1] !== null || board[r][c-1] !== null)
+            return possibleCells = [`${r},${c-1}`, `${r},${c+1}`];
+        // If cell above or below is hit, guess along row
+        if (board[r-1][c] !== null || board[r+1][c] !== null)
+            return possibleCells = [`${r-1},${c}`, `${r+1},${c}`];
+
+        return possibleCells = [`${r-1},${c}`, `${r+1},${c}`, `${r},${c-1}`, `${r},${c+1}`];
+    }
 }
 
-// generate computer attack
 

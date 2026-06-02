@@ -2,7 +2,7 @@ export function saveUsername(username) {
     localStorage.setItem('username', JSON.stringify(username));
 }
 
-export function restoreUsername(user) {
+export function restoreUsername() {
     return JSON.parse(localStorage.getItem('username'));
 }
 

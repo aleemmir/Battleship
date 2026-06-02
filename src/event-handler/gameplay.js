@@ -1,24 +1,21 @@
 import { displayGame, styleHover, styleAttack } from "../display/displayGameplay.js";
-import { saveGameToLocalStorage, restoreGameFromLocalStorage, clearSavedGame } from "../services/gameplayStorage.js";
+import { saveGameToLocalStorage, restoreGameFromLocalStorage, clearSavedGame, saveCpuHitMoves, restoreCpuHitmoves } from "../services/gameplayStorage.js";
 import { displayWinner } from "../display/displayWinner.js";
 import { addClass, removeClass } from '../display/displayPlacedShips.js'
 import { placeComputerShips } from "./placeShips.js";
+import { isGameOver } from "./winnerDialogue.js";
+import { saveWinner, restoreWinner } from "../services/winnerStorage.js";
 
 export function playGame(user, computer) {
     placeComputerShips(computer);
 
     user.setOppenent(computer);
     computer.setOppenent(user);
-
+    
     restoreGameFromLocalStorage(user, computer);
-    console.log(localStorage);
+    restoreWinner();
 
     placeAttack(user, computer);
-}
-
-function isGameOver(user, computer) {
-    if (computer.youWin() || user.youWin()) 
-        return true;
 }
 
 function placeAttack(user, computer) {
@@ -26,6 +23,8 @@ function placeAttack(user, computer) {
     const userBoard = document.getElementById('user-board');
     const cellHandlers = [];
     let isPaused = false;
+    
+    let cpuHitMoves = restoreCpuHitmoves();
 
     computerBoard.querySelectorAll('div').forEach(cell => {
         if (isGameOver(user, computer)) return;
@@ -55,35 +54,39 @@ function placeAttack(user, computer) {
             }
 
             user.attackShip(r, c);
-            styleAttack(computer, cell, r, c);
+            styleAttack(computer, cell, r, c, 'computer-board');
 
             saveGameToLocalStorage(user, computer).saveUser(user);
 
             isPaused = true;
 
-            // If user wins return before running computer move
-            if (user.youWin()) return;
-
             // Computer attacking user
             setTimeout(() => {
-                let hitCell = computer.generateComputerAttack();
-
-                while (!hitCell) {
-                    console.log('hi');
-                    hitCell = computer.generateComputerAttack();
-                }
-
+                let hitCell = computer.generateComputerAttack(cpuHitMoves);
                 const hitRow = hitCell[0];
                 const hitCol = hitCell[1];
 
                 const div = userBoard.querySelector(`[data-cell="${hitRow},${hitCol}"]`);
 
-                styleAttack(user, div, hitRow, hitCol);
+                styleAttack(user, div, hitRow, hitCol, 'user-board');
+
+                if (user.gameBoard.grid[hitRow][hitCol] !== null) {
+                    cpuHitMoves = computer.getCellsAfterHit(cpuHitMoves, hitRow, hitCol);
+                }
+
+                saveCpuHitMoves(cpuHitMoves);
 
                 saveGameToLocalStorage(user, computer).saveComputer(computer);
 
                 isPaused = false;
-            },800);
+
+                // If computer wins
+                if (computer.youWin()) {
+                    saveWinner(computer.name);
+                    displayWinner(computer.name, getWinnerDialog());
+                    return;
+                }
+            },0);
 
             saveGameToLocalStorage(user, computer);
         }

@@ -97,6 +97,17 @@ function restoreAttackedCells(player, board, key) {
     });
 }
 
+export function saveCpuHitMoves(moves) {
+    localStorage.setItem('cpuHitMoves', JSON.stringify(moves));
+}
+
+export function restoreCpuHitmoves() {
+    const moves = JSON.parse(localStorage.getItem('cpuHitMoves'));
+    if (!moves) 
+        return [];
+    return moves;
+}
+
 // If user reloads during setTimeout execution
 
 function restoreGameState(user, computer) {
@@ -124,5 +135,5 @@ function restoreGameState(user, computer) {
 }
 
 export function clearSavedGame() {
-    [ 'usedAttacks', 'userShipState', 'attacksOnUserBoard', 'attacksOnComputerBoard'].forEach(key => localStorage.removeItem(key));
+    [ 'usedAttacks', 'userShipState', 'attacksOnUserBoard', 'attacksOnComputerBoard', 'winner', 'cpuHitMoves'].forEach(key => localStorage.removeItem(key));
 }

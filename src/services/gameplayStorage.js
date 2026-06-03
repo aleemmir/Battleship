@@ -26,11 +26,21 @@ export function restoreGameFromLocalStorage(user, computer) {
     restoreShipState(computer);
     restoreUsedAttacks(user, computer);
 
+    const userBoard = document.getElementById('user-board');
     const computerBoard = document.getElementById('computer-board');
     restoreAttackedCells(user, computerBoard, 'attacksOnComputerBoard');
-
-    const userBoard = document.getElementById('user-board');
     restoreAttackedCells(computer, userBoard, 'attacksOnUserBoard');
+}
+
+// Turn tracking
+
+
+export function saveTurn(turn) {
+    localStorage.setItem('currentTurn', turn);
+}
+
+export function restoreTurn() {
+    return localStorage.getItem('currentTurn') ?? 'user';
 }
 
 // Used Attacks
@@ -50,7 +60,7 @@ function savedUsedAttacks(user, computer) {
 
 function restoreUsedAttacks(user, computer) {
     const saved = JSON.parse(localStorage.getItem('usedAttacks'));
-    if (!saved) return;
+    if (!saved) return; 
 
     user.gameBoard.usedAttacks = saved.user;
     computer.gameBoard.usedAttacks = saved.computer;
@@ -106,32 +116,6 @@ export function restoreCpuHitmoves() {
     if (!moves) 
         return [];
     return moves;
-}
-
-// If user reloads during setTimeout execution
-
-function restoreGameState(user, computer) {
-    restoreUsedAttacks(user, computer);
-
-    const userAttacks = user.gameBoard.usedAttacks;
-    const computerAttacks = computer.gameBoard.usedAttacks;
-
-    // See if computer's turn was interrupted
-    if (userAttacks > computerAttacks) {
-        let hitCell = computer.generateComputerAttack();
-        while (!hitCell) {
-            hitCell = computer,generateComputerAttack();
-        }
-        const r = hitCell[0];
-        const c = hitCell[1];
-
-        const userBoard = document.getElementById('user-board');
-        const div = userBoard.querySelector(`[data-cell="${r},${c}"]`);
-        styleAttack(user, div, r, c);
-
-        // Save this computer move to local storage
-        savedUsedAttacks(user, computer);
-    }
 }
 
 export function clearSavedGame() {

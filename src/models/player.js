@@ -84,6 +84,7 @@ export class Player {
     determineCells(cpuHitMoves, r, c) {
         let possibleCells = [];
         const board = this.opponent.gameBoard.grid;
+
         // If cell on right or left is hit, guess along column
         if (board[r][c+1] !== null || board[r][c-1] !== null)
             return possibleCells = [`${r},${c-1}`, `${r},${c+1}`];

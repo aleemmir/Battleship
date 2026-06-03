@@ -2,7 +2,10 @@ import { showRestartBtn, displayWinner } from "../display/displayWinner.js";
 import { restoreWinner } from "../services/winnerStorage.js";
 
 export function isGameOver(user, computer) {
-    return user.youWin() || computer.youWin();
+    if (user.youWin() || computer.youWin()) {
+        return true;
+    }
+    return false;
 }
 
 export function restoreAndDisplayWinner() {

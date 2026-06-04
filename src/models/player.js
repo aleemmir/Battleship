@@ -19,6 +19,7 @@ export class Player {
     }
     // Attack
     attackShip(row, col) {
+        this.opponent.gameBoard.attackedCells.push(`${row},${col}`);
         return this.opponent.gameBoard.receiveAttack(row, col);
     }
     // check winner
@@ -44,12 +45,12 @@ export class Player {
     }
     // Computer Attack algorithm
     generateComputerAttack(cpuHitMoves) {
-        const moves = this.gameBoard.moves;
+        const cpuHunt = this.gameBoard.cpuHunt;
         // If hit, guess cells around hit cell
         if (cpuHitMoves.length > 0) {
             return this.cpuAttackAfterHit(cpuHitMoves);
         } else {
-            const randomMove = moves[Math.floor(Math.random() * moves.length)];
+            const randomMove = cpuHunt[Math.floor(Math.random() * cpuHunt.length)];
             return this.launchCpuAttack(randomMove);
         } 
     }
@@ -63,9 +64,16 @@ export class Player {
         // Convert move string back to array of numbers
         const arr = move.split(',').map(Number);
 
+        // Remove from moves array
         const moves = this.gameBoard.moves;
-        const index = moves.indexOf(move);
-        if (index !== -1) moves.splice(index, 1);
+        const movesIndex = moves.indexOf(move);
+        if (movesIndex !== -1) moves.splice(movesIndex, 1);
+        
+        // Remove from cpuHunt array
+        const cpuHunt = this.gameBoard.cpuHunt;
+        const cpuHuntIndex = cpuHunt.indexOf(move);
+        if (cpuHuntIndex !== -1) cpuHunt.splice(cpuHuntIndex, 1);
+
 
         this.opponent.gameBoard.receiveAttack(arr[0], arr[1]);
         return [arr[0], arr[1]];

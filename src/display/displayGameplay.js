@@ -16,11 +16,11 @@ function hideStartBtn() {
     startBtn.style.display = 'none';
 }
 
-export function styleHover(computer, cell, callback) {
+export function styleHover(user, cell, callback) {
     const r = cell.getAttribute('data-row');
     const c = cell.getAttribute('data-col');
 
-    if (computer.gameBoard.usedAttacks.includes(`${r},${c}`)) 
+    if (user.opponent.gameBoard.attackedCells.includes(`${r},${c}`)) 
         return;
     else
         callback(cell, 'hover');
@@ -28,10 +28,10 @@ export function styleHover(computer, cell, callback) {
 
 export function styleAttack(player, element, r, c, boardId) {
     // Hit or miss
-    if (player.gameBoard.grid[r][c] !== null) {
+    if (player.opponent.gameBoard.grid[r][c] !== null) {
         element.classList.add('hit');
         // Style when ship is sunk
-        if (player.gameBoard.grid[r][c].isSunk()) {
+        if (player.opponent.gameBoard.grid[r][c].isSunk()) {
             styleSunkedShip(player, r, c, boardId);
         }
     } else {
@@ -50,11 +50,11 @@ function styleSunkedShip(player, r, c, boardId) {
 }
 
 function getSunkenCells(player, r, c) {
-    const shipId = player.gameBoard.grid[r][c].id;
+    const shipId = player.opponent.gameBoard.grid[r][c].id;
 
     let sunkenCells = [];
 
-    const board = player.gameBoard.grid;
+    const board = player.opponent.gameBoard.grid;
     board.forEach((row, i) => {
         row.forEach((cell, j) => {
             if (cell !== null && cell.id === shipId) {

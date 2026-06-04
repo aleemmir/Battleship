@@ -8,9 +8,6 @@ import { saveWinner, restoreWinner } from "../services/winnerStorage.js";
 
 export function playGame(user, computer) {
     placeComputerShips(computer);
-
-    user.setOppenent(computer);
-    computer.setOppenent(user);
     
     restoreGameFromLocalStorage(user, computer);
     restoreAndDisplayWinner();
@@ -31,31 +28,31 @@ function placeAttack(user, computer) {
 
         const mouseenter = () => {
             if (isPaused) return;
-            styleHover(computer, cell, addClass);
+            styleHover(user, cell, addClass);
         }
 
         const mouseleave = () => {
             if (isPaused) return;
-            styleHover(computer, cell, removeClass);
+            styleHover(user, cell, removeClass);
         }
 
         const click = () => {
             // User attacking computer
             if (isPaused) return;
 
-            styleHover(computer, cell, removeClass);
+            styleHover(user, cell, removeClass);
 
             // User attacking computer
             const r = Number(cell.getAttribute('data-row'));
             const c = Number(cell.getAttribute('data-col'));
 
             // Ensure user does not click an already used cell
-            if (computer.gameBoard.usedAttacks.includes(`${r},${c}`)) {
+            if (user.opponent.gameBoard.attackedCells.includes(`${r},${c}`)) {
                 return true;
             }
 
             user.attackShip(r, c);
-            styleAttack(computer, cell, r, c, 'computer-board');
+            styleAttack(user, cell, r, c, 'computer-board');
             saveGameToLocalStorage(user, computer).saveUser(user);
 
             const userWinner = determineWinner(user, computer);
@@ -63,7 +60,7 @@ function placeAttack(user, computer) {
                 saveWinner(userWinner);
                 displayWinner(userWinner);
                 winnerDialog();
-                returnl
+                return;
             }
 
             saveTurn('computer'); // Turn is now cpu's after user's turn finishes
@@ -72,7 +69,7 @@ function placeAttack(user, computer) {
             // Computer attacking user
             setTimeout(() => {
                 computerMove(user, computer, (result) => { isPaused = result; })
-            },800);
+            },0);
         }
 
         cell.addEventListener('mouseenter', mouseenter);
@@ -91,9 +88,11 @@ function computerMove(user, computer, turnIsPaused) {
 
     const div = userBoard.querySelector(`[data-cell="${hitRow},${hitCol}"]`);
 
-    if (user.gameBoard.grid[hitRow][hitCol] !== null) {
+    if (computer.opponent.gameBoard.grid[hitRow][hitCol] !== null) {
         cpuHitMoves = computer.getCellsAfterHit(cpuHitMoves, hitRow, hitCol);
     }
+
+    styleAttack(computer, div, hitRow, hitCol, 'user-board');
 
     saveCpuHitMoves(cpuHitMoves);
     saveGameToLocalStorage(user, computer).saveComputer(computer);
@@ -105,9 +104,8 @@ function computerMove(user, computer, turnIsPaused) {
         saveWinner(computerWinner);
         displayWinner(computerWinner);
         winnerDialog();
+        return;
     }
-
-    styleAttack(user, div, hitRow, hitCol, 'user-board');
 
     if (turnIsPaused) turnIsPaused(false);;
 }

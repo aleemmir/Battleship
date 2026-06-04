@@ -3,7 +3,7 @@ import { styleAttack } from "../display/displayGameplay.js";
 export function saveGameToLocalStorage(user, computer) {
 
     const saveUser = (user) => {
-        savedUsedAttacks(user, computer);
+        saveMoves(user, computer);
         saveShipState(user);
 
         const computerBoard = document.getElementById('computer-board');
@@ -11,7 +11,7 @@ export function saveGameToLocalStorage(user, computer) {
     }
 
     const saveComputer = (computer) => {
-        savedUsedAttacks(user, computer);
+        saveMoves(user, computer);
         saveShipState(computer);
 
         const userBoard = document.getElementById('user-board');
@@ -24,7 +24,7 @@ export function saveGameToLocalStorage(user, computer) {
 export function restoreGameFromLocalStorage(user, computer) {
     restoreShipState(user);
     restoreShipState(computer);
-    restoreUsedAttacks(user, computer);
+    restoreMoves(user, computer);
 
     const userBoard = document.getElementById('user-board');
     const computerBoard = document.getElementById('computer-board');
@@ -43,41 +43,52 @@ export function restoreTurn() {
     return localStorage.getItem('currentTurn') ?? 'user';
 }
 
-// Used Attacks
+// Save moves
 
-function savedUsedAttacks(user, computer) {
-    const userAttacks = user.gameBoard.usedAttacks;
-    const computerAttacks = computer.gameBoard.usedAttacks;
-    
-    // Only need to check userAttacks since we have another check to do a computer moves if pages reloads mid setTimeout during computer move
+function saveMoves(user, computer) {
+    const userAttacks = user.opponent.gameBoard.attackedCells;
+    const computerAttacks = computer.opponent.gameBoard.attackedCells;
     if (userAttacks.length > 0) {
-        localStorage.setItem('usedAttacks', JSON.stringify({
+        localStorage.setItem('attacks', JSON.stringify({
             user: userAttacks,
             computer: computerAttacks
         }));
     }
+
+    const computerMoves = computer.gameBoard.moves;
+    localStorage.setItem('computerMoves', JSON.stringify(computerMoves));
+
+    const computerHunt = computer.gameBoard.cpuHunt;
+    localStorage.setItem('cpuHunt', JSON.stringify(computerHunt));
 }
 
-function restoreUsedAttacks(user, computer) {
-    const saved = JSON.parse(localStorage.getItem('usedAttacks'));
+function restoreMoves(user, computer) {
+    const saved = JSON.parse(localStorage.getItem('attacks'));
     if (!saved) return; 
+    user.opponent.gameBoard.attackedCells = saved.user;
+    computer.opponent.gameBoard.attackedCells = saved.computer;
 
-    user.gameBoard.usedAttacks = saved.user;
-    computer.gameBoard.usedAttacks = saved.computer;
+    const computerMoves = JSON.parse(localStorage.getItem('computerMoves'));
+    computer.gameBoard.moves = computerMoves;
+
+    const computerHunt = JSON.parse(localStorage.getItem('cpuHunt'));
+    computer.gameBoard.cpuHunt = computerHunt;
 }
 
 // Ship Hit State
 
 function saveShipState(player) {
+    const key = `${player.name}ShipState`;
     const state = player.gameBoard.ships.map(ship => ({
         id: ship.id,
         hitCount: ship.hitCount
     }));
-    localStorage.setItem('userShipState',  JSON.stringify(state));
+    localStorage.setItem('setItem',  JSON.stringify(state));
 }
 
 function restoreShipState(player) {
-    const saved = JSON.parse(localStorage.getItem('userShipState'));
+    const key = `${player.name}ShipState`;
+    const saved = JSON.parse(localStorage.getItem(key));
     if (!saved) return;
 
     saved.forEach(({ id, hitCount }) => {
@@ -102,7 +113,7 @@ function restoreAttackedCells(player, board, key) {
     if (!attackedCells) return;
 
     attackedCells.forEach(({ cell, state}) => {
-        const div = board.querySelector(`[data-cell="${cell}"`);
+        const div = board.querySelector(`[data-cell="${cell}"]`);
         if (div) div.classList.add(state);
     });
 }
@@ -116,8 +127,4 @@ export function restoreCpuHitmoves() {
     if (!moves) 
         return [];
     return moves;
-}
-
-export function clearSavedGame() {
-    [ 'usedAttacks', 'userShipState', 'attacksOnUserBoard', 'attacksOnComputerBoard', 'winner', 'cpuHitMoves'].forEach(key => localStorage.removeItem(key));
 }

@@ -7,7 +7,7 @@ import { setupGame } from "./placeShips.js";
 import { playGame } from "./gameplay.js";
 import { restoreAndDisplayWinner, winnerDialog } from "./winnerDialog.js";
 
-export function startGame() {
+export function runGame() {
     // Create game instance
     const game = gameEvents();
 
@@ -34,7 +34,7 @@ export function startGame() {
     if (localStorage.getItem('winner') !== null) 
         game.winner();
 
-    if (localStorage.getItem('computerBoard') !== null) {
+    if (localStorage.getItem('currentTurn') !== null) {
         game.startGame();
     }
 }
@@ -42,6 +42,9 @@ export function startGame() {
 function gameEvents() {
     const user = new Player(restoreUsername(), 'human');
     const computer = new Player('computer', 'computer');
+
+    user.setOppenent(computer);
+    computer.setOppenent(user);
 
     const initializeSetup = () => {
         displayBoardSetup(user);

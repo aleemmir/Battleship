@@ -1,5 +1,6 @@
 import { displayGame, styleHover, styleAttack } from "../display/displayGameplay.js";
-import { saveGameToLocalStorage, restoreGameFromLocalStorage, saveCpuHitMoves, restoreCpuHitmoves, saveTurn, restoreTurn } from "../services/gameplayStorage.js";
+import { saveGameToLocalStorage, restoreGameFromLocalStorage, saveTurn, restoreTurn } from "../services/gameplayStorage.js";
+import { saveCpuNextMoves, restoreCpuNextmoves, saveCpuActiveHits, restoreCpuActiveHits } from "../services/computerStorage.js";
 import { displayWinner } from "../display/displayWinner.js";
 import { addClass, removeClass } from '../display/displayPlacedShips.js'
 import { placeComputerShips } from "./placeShips.js";
@@ -80,21 +81,34 @@ function placeAttack(user, computer) {
 
 function computerMove(user, computer, turnIsPaused) {
     const userBoard = document.getElementById('user-board');
-    let cpuHitMoves = restoreCpuHitmoves();
+    let cpuNextMoves = restoreCpuNextmoves();
+    let cpuActiveHits = restoreCpuActiveHits();
 
-    let hitCell = computer.generateComputerAttack(cpuHitMoves);
+    let hitCell = computer.generateComputerAttack(cpuNextMoves, cpuActiveHits);
     const hitRow = hitCell[0];
     const hitCol = hitCell[1];
 
     const div = userBoard.querySelector(`[data-cell="${hitRow},${hitCol}"]`);
 
     if (computer.opponent.gameBoard.grid[hitRow][hitCol] !== null) {
-        cpuHitMoves = computer.getCellsAfterHit(cpuHitMoves, hitRow, hitCol);
+        cpuNextMoves = computer.getCellsAfterHit(cpuNextMoves, cpuActiveHits,hitRow, hitCol);
+    }
+
+    if (cpuNextMoves.length > 0 && cpuActiveHits.length > 0) {
+        console.log(cpuNextMoves);
+        console.log(cpuActiveHits)
+    }
+
+    // Clear cpuActiveHits and cpuNextMoves if all hit cells are sunk
+    if (computer.isActiveHits(cpuActiveHits)) {
+        cpuNextMoves.length = 0;
+        cpuActiveHits.length = 0;
     }
 
     styleAttack(computer, div, hitRow, hitCol, 'user-board');
 
-    saveCpuHitMoves(cpuHitMoves);
+    saveCpuNextMoves(cpuNextMoves);
+    saveCpuActiveHits(cpuActiveHits);
     saveGameToLocalStorage(user, computer).saveComputer(computer);
 
     saveTurn('user') // Turn is now user's after cpu's turn finishes

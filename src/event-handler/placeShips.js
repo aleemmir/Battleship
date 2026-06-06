@@ -1,6 +1,6 @@
 import { removeShipDisplay, clearBoard, renderStartBtn, hideDirectionDiv, renderHoverEffect, addClass, removeClass } from "../display/displayPlacedShips.js";
 import { saveSetupToLocalStorage, restoreSetupFromLocalStorage, removeSetupFromLocalStorage } from "../services/PlacedShipsStorage.js";
-import { saveComputersBoardSetup, restoreComputersBoardSetup } from "../services/computerBoardStorage.js";
+import { saveComputersBoardSetup, restoreComputersBoardSetup } from "../services/computerStorage.js";
 
 export function setupGame(user) {
     const board = document.getElementById('user-board');

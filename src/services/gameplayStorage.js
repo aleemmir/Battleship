@@ -83,7 +83,7 @@ function saveShipState(player) {
         id: ship.id,
         hitCount: ship.hitCount
     }));
-    localStorage.setItem('setItem',  JSON.stringify(state));
+    localStorage.setItem(key,  JSON.stringify(state));
 }
 
 function restoreShipState(player) {
@@ -118,13 +118,5 @@ function restoreAttackedCells(player, board, key) {
     });
 }
 
-export function saveCpuHitMoves(moves) {
-    localStorage.setItem('cpuHitMoves', JSON.stringify(moves));
-}
 
-export function restoreCpuHitmoves() {
-    const moves = JSON.parse(localStorage.getItem('cpuHitMoves'));
-    if (!moves) 
-        return [];
-    return moves;
-}
+

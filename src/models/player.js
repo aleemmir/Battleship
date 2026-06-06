@@ -1,4 +1,5 @@
 import { Gameboard } from "./gameboard.js";
+import { Ship } from "./ship.js";
 
 export class Player {
     constructor (name, type) {
@@ -44,23 +45,23 @@ export class Player {
         });
     }
     // Computer Attack algorithm
-    generateComputerAttack(cpuHitMoves) {
+    generateComputerAttack(cpuNextMoves, cpuActiveHits) {
         const cpuHunt = this.gameBoard.cpuHunt;
         // If hit, guess cells around hit cell
-        if (cpuHitMoves.length > 0) {
-            return this.cpuAttackAfterHit(cpuHitMoves);
+        if (cpuNextMoves.length > 0) {
+            return this.cpuAttackAfterHit(cpuNextMoves, cpuActiveHits);
         } else {
             const randomMove = cpuHunt[Math.floor(Math.random() * cpuHunt.length)];
-            return this.launchCpuAttack(randomMove);
+            return this.launchCpuAttack(randomMove, cpuActiveHits);
         } 
     }
-    cpuAttackAfterHit(cells) {
+    cpuAttackAfterHit(cells, cpuActiveHits) {
         const attack = cells[Math.floor(Math.random() * cells.length)];
         const index = cells.indexOf(attack);
         cells.splice(index, 1);
-        return this.launchCpuAttack(attack);
+        return this.launchCpuAttack(attack, cpuActiveHits);
     }
-    launchCpuAttack(move) {
+    launchCpuAttack(move, cpuActiveHits) {
         // Convert move string back to array of numbers
         const arr = move.split(',').map(Number);
 
@@ -74,22 +75,26 @@ export class Player {
         const cpuHuntIndex = cpuHunt.indexOf(move);
         if (cpuHuntIndex !== -1) cpuHunt.splice(cpuHuntIndex, 1);
 
+        // Add attack to cputActiveHits if it is a hit
+        if (this.opponent.gameBoard.grid[arr[0]][arr[1]] !== null) {
+            cpuActiveHits.push([arr[0], arr[1]]);
+        }
 
         this.opponent.gameBoard.receiveAttack(arr[0], arr[1]);
         return [arr[0], arr[1]];
     }
-    getCellsAfterHit(cpuHitMoves, r, c) {
+    getCellsAfterHit(cpuNextMoves, cpuActiveHits, r, c) {
         // Get cells around hit cell
-        const possibleCells = this.determineCells(cpuHitMoves, r, c);
+        const possibleCells = this.determineCells(cpuNextMoves, cpuActiveHits, r, c);
 
         possibleCells.forEach(cell => {
             if (this.gameBoard.moves.includes(cell)) {
-                cpuHitMoves.push(cell);
+                cpuNextMoves.push(cell);
             }
         });
-        return cpuHitMoves;
+        return cpuNextMoves;
     }
-    determineCells(cpuHitMoves, r, c) {
+    determineCells(cpuNextMoves, cpuActiveHits, r, c) {
         let possibleCells = [];
         const board = this.opponent.gameBoard.grid;
 
@@ -101,6 +106,17 @@ export class Player {
             return possibleCells = [`${r-1},${c}`, `${r+1},${c}`];
 
         return possibleCells = [`${r-1},${c}`, `${r+1},${c}`, `${r},${c-1}`, `${r},${c+1}`];
+    }
+    isActiveHits(cpuActiveHits) {
+        let shipArr = [];
+        cpuActiveHits.forEach(hit => {
+            const ship = this.opponent.gameBoard.grid[hit[0]][hit[1]];
+            // Collect unique ships from hit cells
+            if (ship && !shipArr.includes(ship)) {
+                shipArr.push(ship)
+            }
+        })
+        return shipArr.every(ship => ship.isSunk());
     }
 }
 

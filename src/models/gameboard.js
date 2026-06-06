@@ -59,9 +59,8 @@ export class Gameboard {
     
     receiveAttack(row, col) {
         const ship = this.grid[row][col];
-        if (ship) {
+        if (ship)
             ship.hit();
-        }
         this.attackedCells.push(`${row},${col}`); // Refering to opponent's board
     }
 

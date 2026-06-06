@@ -35,3 +35,29 @@ export function restoreComputersBoardSetup(computer) {
     // Restore computer ships
     computer.gameBoard.ships = Object.values(shipMap);
 }
+
+// Computer's next moves
+
+export function saveCpuNextMoves(moves) {
+    localStorage.setItem('cpuHitMoves', JSON.stringify(moves));
+}
+
+export function restoreCpuNextmoves() {
+    const moves = JSON.parse(localStorage.getItem('cpuHitMoves'));
+    if (!moves) 
+        return [];
+    return moves;
+}
+
+// Computer's active hits
+
+export function saveCpuActiveHits(activeHits) {
+    localStorage.setItem('cpuActiveMoves', JSON.stringify(activeHits));
+}
+
+export function restoreCpuActiveHits() {
+    const moves = JSON.parse(localStorage.getItem('cpuActiveMoves'));
+    if (!moves) 
+        return [];
+    return moves;
+}

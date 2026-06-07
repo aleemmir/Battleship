@@ -4,16 +4,12 @@ export function saveGameToLocalStorage(user, computer) {
 
     const saveUser = (user) => {
         saveMoves(user, computer);
-        saveShipState(user);
-
         const computerBoard = document.getElementById('computer-board');
         saveAttackedCells(user, computerBoard, 'attacksOnComputerBoard');
     }
 
     const saveComputer = (computer) => {
         saveMoves(user, computer);
-        saveShipState(computer);
-
         const userBoard = document.getElementById('user-board');
         saveAttackedCells(computer, userBoard, 'attacksOnUserBoard');
     }
@@ -22,10 +18,7 @@ export function saveGameToLocalStorage(user, computer) {
 }
 
 export function restoreGameFromLocalStorage(user, computer) {
-    restoreShipState(user);
-    restoreShipState(computer);
     restoreMoves(user, computer);
-
     const userBoard = document.getElementById('user-board');
     const computerBoard = document.getElementById('computer-board');
     restoreAttackedCells(user, computerBoard, 'attacksOnComputerBoard');
@@ -75,28 +68,6 @@ function restoreMoves(user, computer) {
     computer.gameBoard.cpuHunt = computerHunt;
 }
 
-// Ship Hit State
-
-function saveShipState(player) {
-    const key = `${player.name}ShipState`;
-    const state = player.gameBoard.ships.map(ship => ({
-        id: ship.id,
-        hitCount: ship.hitCount
-    }));
-    localStorage.setItem(key,  JSON.stringify(state));
-}
-
-function restoreShipState(player) {
-    const key = `${player.name}ShipState`;
-    const saved = JSON.parse(localStorage.getItem(key));
-    if (!saved) return;
-
-    saved.forEach(({ id, hitCount }) => {
-        const ship = player.gameBoard.ships.find(s => s.id === id);
-        if (ship) ship.hitCount = hitCount;
-    });
-}
-
 // Attacked Cells
 
 function saveAttackedCells(player, board, key) {
@@ -116,6 +87,32 @@ function restoreAttackedCells(player, board, key) {
         const div = board.querySelector(`[data-cell="${cell}"]`);
         if (div) div.classList.add(state);
     });
+}
+
+// Computer's next moves
+
+export function saveCpuNextMoves(moves) {
+    localStorage.setItem('cpuHitMoves', JSON.stringify(moves));
+}
+
+export function restoreCpuNextmoves() {
+    const moves = JSON.parse(localStorage.getItem('cpuHitMoves'));
+    if (!moves) 
+        return [];
+    return moves;
+}
+
+// Computer's active hits
+
+export function saveCpuActiveHits(activeHits) {
+    localStorage.setItem('cpuActiveMoves', JSON.stringify(activeHits));
+}
+
+export function restoreCpuActiveHits() {
+    const moves = JSON.parse(localStorage.getItem('cpuActiveMoves'));
+    if (!moves) 
+        return [];
+    return moves;
 }
 
 

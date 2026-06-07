@@ -1,6 +1,7 @@
 import { removeShipDisplay, clearBoard, renderStartBtn, hideDirectionDiv, renderHoverEffect, addClass, removeClass } from "../display/displayPlacedShips.js";
-import { saveSetupToLocalStorage, restoreSetupFromLocalStorage, removeSetupFromLocalStorage } from "../services/PlacedShipsStorage.js";
-import { saveComputersBoardSetup, restoreComputersBoardSetup } from "../services/computerStorage.js";
+import { saveUsersBoard, restoreUsersBoard } from "../services/userBoardStorage.js";
+import { saveComputersBoard, restoreComputersBoard } from "../services/cpuBoardStorage.js";
+import { saveSetupDisplay, restoreSetupDisplay, removeSetupDisplay } from "../services/setupStorage.js";
 
 export function setupGame(user) {
     const board = document.getElementById('user-board');
@@ -8,12 +9,14 @@ export function setupGame(user) {
 
     const clearBtn = document.getElementById('clear-btn');
     clearBtn.addEventListener('click', () => {
-        removeSetupFromLocalStorage();
+        removeSetupDisplay();
+        console.log(localStorage);
     });
 
     let placements = []; // Store ship placements for local storage
 
-    restoreSetupFromLocalStorage(user);
+    restoreUsersBoard(user);
+    restoreSetupDisplay(user);
 
     const result = isEveryShipPlaced(ships);
     if (result) {
@@ -79,9 +82,8 @@ function renderPlacedShips(user, board, ships, ship, dir, placements) {
                 hideDirectionDiv();
             }
 
-            // save players's class, board and ship's displayer to local storage
-            placements.push({ length: shipLength, startRow: row, startCol: col, rowDir: dir[0], colDir: dir[1] });
-            saveSetupToLocalStorage(placements);
+            saveUsersBoard(user);
+            saveSetupDisplay(user);
             
             // Clean up all event listeners once the ship is placed
             cellHandlers.forEach(({ cell, mouseenter, mouseleave, click}) => {
@@ -122,9 +124,11 @@ export function placeComputerShips(computer) {
     const computerBoard = localStorage.getItem('computerBoard');
 
     if (computerBoard !== null) {
-        restoreComputersBoardSetup(computer);
+        restoreComputersBoard(computer);
     } else {
         computer.generateComputerBoard();
-        saveComputersBoardSetup(computer);
+        saveComputersBoard(computer);
     }
 }
+
+/* placements.push({ length: shipLength, startRow: row, startCol: col, rowDir: dir[0], colDir: dir[1], id: placed.id }); */

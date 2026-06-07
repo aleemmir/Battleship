@@ -1,43 +1,21 @@
-import { Ship } from "../models/ship.js";
+// Selected Cells
 
-export function saveSetupToLocalStorage(placements) {
-    saveUsersBoardSetup(placements);
+export function saveSetupDisplay(player) {
     saveSelectedCells();
     savePlacedShips();
 }
 
-export function restoreSetupFromLocalStorage(player) {
-    restoreUsersBoardSetup(player);
+export function restoreSetupDisplay(player) {
     restoreSelectedCells();
     restorePlacedShips();
-
 }
 
-export function removeSetupFromLocalStorage() {
-    localStorage.removeItem('usersBoardSetup');
-    localStorage.removeItem('selectedCells');
-    localStorage.removeItem('placedShips');
+export function removeSetupDisplay() {
+    ['placedShips', 'selectedCells', 'usersBoard'].forEach(key => {
+        localStorage.removeItem(key);
+    });
     location.reload();
 }
-
-// Users board setup
-
-function saveUsersBoardSetup(placements) {
-    if (placements.length > 0)
-        localStorage.setItem('usersBoardSetup', JSON.stringify(placements));
-}
-
-function restoreUsersBoardSetup(player) {
-    const placements = JSON.parse(localStorage.getItem('usersBoardSetup'));
-
-    if (placements) {
-        placements.forEach(({ length, startRow, startCol, rowDir, colDir }) => {
-            player.releaseShip(length, startRow, startCol, rowDir, colDir);
-        });
-    } 
-}
-
-// Selected Cells
 
 function saveSelectedCells() {
     const userBoard = document.getElementById('user-board');

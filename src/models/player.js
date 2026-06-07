@@ -85,27 +85,38 @@ export class Player {
     }
     getCellsAfterHit(cpuNextMoves, cpuActiveHits, r, c) {
         // Get cells around hit cell
-        const possibleCells = this.determineCells(cpuNextMoves, cpuActiveHits, r, c);
+        const possibleCells = [`${r-1},${c}`, `${r+1},${c}`, `${r},${c-1}`, `${r},${c+1}`];
 
         possibleCells.forEach(cell => {
             if (this.gameBoard.moves.includes(cell)) {
                 cpuNextMoves.push(cell);
             }
         });
+
+        if (this.horizontalHits(cpuActiveHits, r, c)) {
+            cpuNextMoves = cpuNextMoves.filter(cell => cell.split(',')[0] === `${r}`);
+        } else if (this.verticalHits(cpuActiveHits, r, c)) {
+            cpuNextMoves = cpuNextMoves.filter(cell => cell.split(',')[1] === `${c}`);
+        }
         return cpuNextMoves;
     }
-    determineCells(cpuNextMoves, cpuActiveHits, r, c) {
-        let possibleCells = [];
-        const board = this.opponent.gameBoard.grid;
-
-        // If cell on right or left is hit, guess along column
-        if (board[r][c+1] !== null || board[r][c-1] !== null)
-            return possibleCells = [`${r},${c-1}`, `${r},${c+1}`];
-        // If cell above or below is hit, guess along row
-        if (board[r-1][c] !== null || board[r+1][c] !== null)
-            return possibleCells = [`${r-1},${c}`, `${r+1},${c}`];
-
-        return possibleCells = [`${r-1},${c}`, `${r+1},${c}`, `${r},${c-1}`, `${r},${c+1}`];
+    horizontalHits(cpuActiveHits, r, c) {
+        const left = [r, c-1];
+        const right = [r, c+1];
+        if (cpuActiveHits.some(h => h[0] === left[0] && h[1] === left[1]) || 
+            cpuActiveHits.some(h => h[0] === right[0] && h[1] === right[1])) {
+            return true;    
+        }        
+        return false;
+    }
+    verticalHits(cpuActiveHits, r, c) {
+        const up = [r-1, c];
+        const down = [r+1, c];
+        if (cpuActiveHits.some(h => h[0] === up[0] && h[1] === up[1]) || 
+            cpuActiveHits.some(h => h[0] === down[0] && h[1] === down[1])) {
+            return true;
+        }
+        return false;
     }
     isActiveHits(cpuActiveHits) {
         let shipArr = [];

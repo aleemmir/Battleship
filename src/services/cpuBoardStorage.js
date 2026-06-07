@@ -1,10 +1,10 @@
 import { Ship } from "../models/ship.js";
 
-export function saveComputersBoardSetup(computer) {
+export function saveComputersBoard(computer) {
     localStorage.setItem('computerBoard', JSON.stringify(computer.gameBoard.grid));
 }
 
-export function restoreComputersBoardSetup(computer) {
+export function restoreComputersBoard(computer) {
     const saved = JSON.parse(localStorage.getItem('computerBoard'));
     if (!saved) return;
     
@@ -36,28 +36,3 @@ export function restoreComputersBoardSetup(computer) {
     computer.gameBoard.ships = Object.values(shipMap);
 }
 
-// Computer's next moves
-
-export function saveCpuNextMoves(moves) {
-    localStorage.setItem('cpuHitMoves', JSON.stringify(moves));
-}
-
-export function restoreCpuNextmoves() {
-    const moves = JSON.parse(localStorage.getItem('cpuHitMoves'));
-    if (!moves) 
-        return [];
-    return moves;
-}
-
-// Computer's active hits
-
-export function saveCpuActiveHits(activeHits) {
-    localStorage.setItem('cpuActiveMoves', JSON.stringify(activeHits));
-}
-
-export function restoreCpuActiveHits() {
-    const moves = JSON.parse(localStorage.getItem('cpuActiveMoves'));
-    if (!moves) 
-        return [];
-    return moves;
-}

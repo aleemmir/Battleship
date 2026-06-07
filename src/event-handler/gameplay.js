@@ -1,6 +1,7 @@
 import { displayGame, styleHover, styleAttack } from "../display/displayGameplay.js";
-import { saveGameToLocalStorage, restoreGameFromLocalStorage, saveTurn, restoreTurn } from "../services/gameplayStorage.js";
-import { saveCpuNextMoves, restoreCpuNextmoves, saveCpuActiveHits, restoreCpuActiveHits } from "../services/computerStorage.js";
+import { saveGameToLocalStorage, restoreGameFromLocalStorage, saveTurn, restoreTurn, saveCpuNextMoves, restoreCpuNextmoves, saveCpuActiveHits, restoreCpuActiveHits } from "../services/gameplayStorage.js";
+import { saveUsersBoard, restoreUsersBoard } from "../services/userBoardStorage.js";
+import { saveComputersBoard, restoreComputersBoard } from "../services/cpuBoardStorage.js";
 import { displayWinner } from "../display/displayWinner.js";
 import { addClass, removeClass } from '../display/displayPlacedShips.js'
 import { placeComputerShips } from "./placeShips.js";
@@ -10,6 +11,8 @@ import { saveWinner, restoreWinner } from "../services/winnerStorage.js";
 export function playGame(user, computer) {
     placeComputerShips(computer);
     
+    restoreUsersBoard(user);
+    restoreComputersBoard(computer);
     restoreGameFromLocalStorage(user, computer);
     restoreAndDisplayWinner();
 
@@ -54,6 +57,7 @@ function placeAttack(user, computer) {
 
             user.attackShip(r, c);
             styleAttack(user, cell, r, c, 'computer-board');
+            saveComputersBoard(computer);
             saveGameToLocalStorage(user, computer).saveUser(user);
 
             const userWinner = determineWinner(user, computer);
@@ -70,7 +74,7 @@ function placeAttack(user, computer) {
             // Computer attacking user
             setTimeout(() => {
                 computerMove(user, computer, (result) => { isPaused = result; })
-            },0);
+            },800);
         }
 
         cell.addEventListener('mouseenter', mouseenter);
@@ -94,21 +98,17 @@ function computerMove(user, computer, turnIsPaused) {
         cpuNextMoves = computer.getCellsAfterHit(cpuNextMoves, cpuActiveHits,hitRow, hitCol);
     }
 
-    if (cpuNextMoves.length > 0 && cpuActiveHits.length > 0) {
-        console.log(cpuNextMoves);
-        console.log(cpuActiveHits)
-    }
-
     // Clear cpuActiveHits and cpuNextMoves if all hit cells are sunk
     if (computer.isActiveHits(cpuActiveHits)) {
-        cpuNextMoves.length = 0;
-        cpuActiveHits.length = 0;
+        cpuNextMoves = [];
+        cpuActiveHits = [];
     }
 
     styleAttack(computer, div, hitRow, hitCol, 'user-board');
 
     saveCpuNextMoves(cpuNextMoves);
     saveCpuActiveHits(cpuActiveHits);
+    saveUsersBoard(user);
     saveGameToLocalStorage(user, computer).saveComputer(computer);
 
     saveTurn('user') // Turn is now user's after cpu's turn finishes

@@ -9,7 +9,7 @@ import { restoreAndDisplayWinner, winnerDialog } from "./winnerDialog.js";
 
 export function runGame() {
     // Create game instance
-    const game = gameEvents();
+    let game = gameEvents();
 
     // Initialize setup
     const form = document.getElementById("username-form");
@@ -18,6 +18,7 @@ export function runGame() {
         e.preventDefault();
         const username = document.getElementById('username-input').value;
         saveUsername(username);
+        game = gameEvents();
         game.initializeSetup();
     });
 
@@ -30,11 +31,11 @@ export function runGame() {
         game.startGame();
     });
 
-    // Check for winner
+     // Check for winner
     if (localStorage.getItem('winner') !== null) 
         game.winner();
 
-    if (localStorage.getItem('currentTurn') !== null) {
+    if (localStorage.getItem('computerBoard') !== null) {
         game.startGame();
     }
 }

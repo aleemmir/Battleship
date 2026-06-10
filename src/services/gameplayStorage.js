@@ -92,11 +92,11 @@ function restoreAttackedCells(player, board, key) {
 // Computer's next moves
 
 export function saveCpuNextMoves(moves) {
-    localStorage.setItem('cpuHitMoves', JSON.stringify(moves));
+    localStorage.setItem('cpuNextMoves', JSON.stringify(moves));
 }
 
 export function restoreCpuNextmoves() {
-    const moves = JSON.parse(localStorage.getItem('cpuHitMoves'));
+    const moves = JSON.parse(localStorage.getItem('cpuNextMoves'));
     if (!moves) 
         return [];
     return moves;
@@ -105,11 +105,11 @@ export function restoreCpuNextmoves() {
 // Computer's active hits
 
 export function saveCpuActiveHits(activeHits) {
-    localStorage.setItem('cpuActiveMoves', JSON.stringify(activeHits));
+    localStorage.setItem('cpuActiveHits', JSON.stringify(activeHits));
 }
 
 export function restoreCpuActiveHits() {
-    const moves = JSON.parse(localStorage.getItem('cpuActiveMoves'));
+    const moves = JSON.parse(localStorage.getItem('cpuActiveHits'));
     if (!moves) 
         return [];
     return moves;

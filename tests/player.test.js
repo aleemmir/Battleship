@@ -33,8 +33,8 @@ describe("Player class", () => {
     });
 });
 
-describe("Computer Attack Algorithm", () => {
-    let user, player2;
+describe("addCells method", () => {
+    let user, computer;
     beforeEach(() => {
         user = new Player("Bob", 'human');
         computer = new Player("Computer", 'Computer');
@@ -42,13 +42,15 @@ describe("Computer Attack Algorithm", () => {
         computer.setOppenent(user);
     });
 
-    test('getCellsAfterHit[5, 5] returns [[4, 5],[6, 5],[5, 4],[5, 6]]', () => {
-        expect(computer.getCellsAfterHit(5, 5)).toEqual([[4, 5],[6, 5],[5, 4],[5, 6]]);
-    });
+    test("addCells adds valid cells that exist in moves list", () => {
+        const cpuNextMoves = [];
+        const cells = ['4,4', '4,6'];
+        const targetShip = { id: 'ship1', length: 2, hitCount: 0 };
 
-    test('getCellsAfterHit[5, 5] returns [[6, 5],[5, 4],[5, 6]] if [4,5] is not in moves list', () => {
-        const index = computer.gameBoard.moves.indexOf('4,5');
-        computer.gameBoard.moves.splice(index, 1);
-        expect(computer.getCellsAfterHit(5, 5)).toEqual([[6, 5],[5, 4],[5, 6]]);
+        computer.addCells(cells, cpuNextMoves, targetShip);
+
+        expect(cpuNextMoves.length).toBe(2);
+        expect(cpuNextMoves.coordinates).toBe(['4,4', '4,6']);
     });
 });
+

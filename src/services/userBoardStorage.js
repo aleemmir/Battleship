@@ -24,7 +24,6 @@ export function restoreUsersBoard(user) {
             }
         }
     }
-
     user.gameBoard.ships = Object.values(shipMap);
 }
 

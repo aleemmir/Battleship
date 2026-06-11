@@ -1,5 +1,6 @@
-import { showRestartBtn, displayWinner } from "../display/displayWinner.js";
+import { displayWinner } from "../display/displayWinner.js";
 import { restoreWinner } from "../services/winnerStorage.js";
+import { restartGame } from "./restart.js";
 
 export function isGameOver(user, computer) {
     if (user.youWin() || computer.youWin()) {
@@ -25,7 +26,6 @@ export function winnerDialog() {
     const cancelBtn = document.getElementById('cancel-btn');
     cancelBtn.addEventListener('click', () => {
         dialog.close();
-        showRestartBtn();
     })
 
     const playAgainBtn = document.getElementById('play-again-btn');
@@ -36,8 +36,7 @@ export function winnerDialog() {
 
     const restartBtn = document.getElementById('restart-btn');
     restartBtn.addEventListener('click', () => {
-        localStorage.clear();
-        location.reload();
+        restartGame();
     });
 }
 

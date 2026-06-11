@@ -34,9 +34,9 @@ export class Player {
     }
     // Generate Computer board
     generateComputerBoard() {
-        const shipLengths = this.ships();
+        const shipsObj = this.ships();
 
-        shipLengths.forEach(shipLength => {
+        shipsObj.forEach(shipObj => {
             let placed = false;
 
             while (!placed) {
@@ -44,17 +44,18 @@ export class Player {
                 let startCol = Math.floor(Math.random() * 10);
                 let dir = Math.random() < 0.5 ? [1, 0] : [0, 1];
 
-                const ship = this.gameBoard.placeShips(shipLength, startRow, startCol, dir[0], dir[1]);
+                const ship = this.gameBoard.placeShips(shipObj.size, startRow, startCol, dir[0], dir[1]);
                 if (ship) placed = true;
             }
         });
     }
     // Computer Attack algorithm
     generateComputerAttack() {
-        const randomMove = cpuHunt[Math.floor(Math.random() * cpuHunt.length)];
-        return this.launchCpuAttack(randomMove, cpuActiveHits);
+        const moves = this.gameBoard.moves;
+        const randomMove = moves[Math.floor(Math.random() * moves.length)];
+        return this.launchCpuAttack(randomMove);
     }
-    launchCpuAttack(move, cpuActiveHits) {
+    launchCpuAttack(move) {
         const arr = move.split(',').map(Number);
         const r = arr[0];
         const c = arr[1];

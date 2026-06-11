@@ -27,9 +27,31 @@ export function setupGame(user) {
     selectShip(user, board, ships, placements);
 }
 
+function deselectShips(ships) {
+    ships.forEach(ship => {
+        ship.setAttribute("data-selected", false);
+        removeClass(ship, 'add-filter');
+    })
+}
+
+function cleanupHandlers(activeCellHandlers) {
+    activeCellHandlers.forEach(({ cell, mouseenter, mouseleave, click }) => {
+        cell.removeEventListener('mouseenter', mouseenter);
+        cell.removeEventListener('mouseleave', mouseleave);
+        cell.removeEventListener('click', click);
+    });
+    activeCellHandlers = [];
+}
+
 function selectShip(user, board, ships, placements) {
+    let activeCellHandlers = [];
+
     ships.forEach(ship => {
         ship.addEventListener('click', () => {
+            // Remove previous event listeners
+            cleanupHandlers(activeCellHandlers);
+            // Deselect every ship
+            deselectShips(ships);
             // Update current ship to selected
             ship.setAttribute("data-selected", true);
             addClass(ship, 'add-filter');
@@ -41,7 +63,7 @@ function selectShip(user, board, ships, placements) {
             }
             */
             const dir = getCurrentDirection();
-            renderPlacedShips(user, board, ships, ship, dir, placements);
+            activeCellHandlers = renderPlacedShips(user, board, ships, ship, dir, placements);
         });
     });
 }
@@ -96,8 +118,8 @@ function renderPlacedShips(user, board, ships, ship, dir, placements) {
                 cell.removeEventListener('mouseenter', mouseenter);
                 cell.removeEventListener('mouseleave', mouseleave);
                 cell.removeEventListener('click', click);
-                removeShipDisplay(ship);
             });
+            removeShipDisplay(ship);
         }
         
         // Add back event listeners for new cell;
@@ -107,6 +129,8 @@ function renderPlacedShips(user, board, ships, ship, dir, placements) {
 
         cellHandlers.push({ cell, mouseenter, mouseleave, click });
     });
+
+    return cellHandlers;
 }
 
 function isEveryShipPlaced(ships) {

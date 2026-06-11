@@ -1,8 +1,9 @@
 import { displayComputerBoard } from "./displayComputerBoard.js";
 
-export function displayGame(computer) {
+export function displayGame() {
     hideClearBtn();
     hideStartBtn();
+    showRestartBtn();
     displayComputerBoard();
 }
 
@@ -15,6 +16,11 @@ function hideStartBtn() {
     const startBtn = document.getElementById('start-btn');
     startBtn.style.display = 'none';
 }
+
+export function showRestartBtn() {
+    const restartBtn = document.getElementById('restart-btn');
+    restartBtn.style.removeProperty('display');
+} 
 
 export function styleHover(user, cell, callback) {
     const r = cell.getAttribute('data-row');
@@ -45,11 +51,15 @@ function styleSunkedShip(player, r, c, boardId) {
 
     sunkenCells.forEach(cell => {
         const div = board.querySelector(`[data-cell="${cell[0]},${cell[1]}"]`);
+        div.classList.remove('hit');
         div.classList.add('sunken');
     });
 }
 
 function getSunkenCells(player, r, c) {
+    if (!player.opponent.gameBoard.grid[r][c]) 
+        return false;
+
     const shipId = player.opponent.gameBoard.grid[r][c].id;
 
     let sunkenCells = [];

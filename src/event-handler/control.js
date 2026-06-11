@@ -13,7 +13,8 @@ export function runGame() {
 
     // Initialize setup
     const form = document.getElementById("username-form");
-
+    form.style.display = 'flex';
+    
     form.addEventListener("submit", (e) => {
         e.preventDefault();
         const username = document.getElementById('username-input').value;
@@ -22,8 +23,12 @@ export function runGame() {
         game.initializeSetup();
     });
 
-    if (localStorage.getItem('username') !== null)
+    if (localStorage.getItem('username') !== null) {
         game.initializeSetup();
+    } else {
+        document.getElementById('username-form').style.display = 'flex';
+    }
+        
 
     // Start Game
     const startBtn = document.getElementById('start-btn');

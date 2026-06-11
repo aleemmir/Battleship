@@ -7,8 +7,8 @@
 }
 
 :root {
-    --cell-size: 2rem;
-    --shadow: 5px 5px 10px rgb(73, 73, 73);
+    --cell-size: 2.3rem;
+    --shadow: 5px 5px 10px rgb(130, 130, 130);
     --filter: filter 0.3s ease-in-out, transform 0.3s ease-in-out;
     --hover: background-color 0.3s ease-in-out;
 }
@@ -34,7 +34,7 @@ body, body > div {
 }
 
 button, input {
-    padding: 3px;
+    padding: 5px;
     border-radius: 8px;
     box-shadow: var(--shadow);
     transition: var(--hover);
@@ -48,7 +48,7 @@ button, input {
 }
 
 #username-form {
-    display: flex;
+    display: none;
     justify-content: center;
     align-items: center;
     column-gap: 1rem;
@@ -59,28 +59,32 @@ button, input {
 }
 
 #username-form > * {
-    font-size: 1.5rem;
-    background-color: deepskyblue;
+    font-size: 32px;
     border: 2px solid white;
+    outline: none;
 }
 
 #username-input {
+    background-color: rgb(75, 75, 75);
+    color: white;
+}
+
+#username-input::placeholder { color: gray; }
+
+#username-input:focus {
+    background-color: navy;
     color: white;
 }
 
 #submit-btn {
-    background-color: blue;
-    color: white;
+    background-color: gold;
+    color: black;
 }
 
-input[type=text] {
-    border: 2px solid black;
-    outline: none;
-}
-
-input[type=text]:focus {
-    background-color: navy;
-    color: white;
+#submit-btn:hover {
+    background-color: rgb(162, 138, 4);
+    transition: var(--hover);
+    transform: scale(1.1);
 }
 
 /* Place ships and game styling */
@@ -104,10 +108,33 @@ input[type=text]:focus {
 
 .ship {
     display: flex;  
+    box-shadow: var(--shadow);
 }
 
+.ship > div {
+    border: 0.5px solid white;
+}
+
+.cell, .ship > div {
+    width: var(--cell-size);
+    height: var(--cell-size);
+}
+
+.cell {
+    background-color: deepskyblue;
+    border: 1px solid white;
+}
+
+
+/* Style applied when user selects a ship to place*/
+.five { background-color: rgb(42, 100, 47); }
+.four { background-color: rgb(42, 120, 47); }
+.three-1 { background-color: rgb(62, 100, 47); }
+.three-2 { background-color: rgb(42, 140, 47); }
+.two {  background-color: rgb(42, 100, 77); }
+
 .add-filter {
-    filter: drop-shadow(7px 7px 6px #007bff);;
+    filter: grayscale(100%) brightness(70%);
     transition: var(--filter);
 }
 
@@ -118,23 +145,38 @@ input[type=text]:focus {
     gap: 20px
 }
 
+#direction * {
+    font-size: 20px;
+}
+
 #direction input {
     box-shadow: none;
 }
 
 #clear-btn, #start-btn {
-    margin-inline: 5px;
-    font-size: 1.25rem;
-    border-color: white;
+    margin-inline: 8px;
+    font-size: 1.6rem;
+    border: 2px solid white;
+    padding: 5px;
 }
 
 #clear-btn {
-    background-color: blue;
+    background-color: rgb(80, 80, 80);
     color: white
+}
+#clear-btn:hover {
+    background-color: rgb(50, 50, 50);
+    transition: var(--hover);
+    transform: scale(1.1);
 }
 
 #start-btn {
-    background-color: purple;
+    background-color: rgb(2, 148, 150);
+}
+#start-btn:hover {
+    background-color: rgb(2, 90, 92);
+    transition: var(--hover);
+    transform: scale(1.1);
 }
 
 #boards {
@@ -142,7 +184,7 @@ input[type=text]:focus {
     justify-content: center;
     align-items: center;
     gap: 40px;
-    margin-bottom: 20px;
+    margin-bottom: 5px;
 }
 
 #user, #computer {
@@ -157,51 +199,36 @@ input[type=text]:focus {
 }
 
 .board-name {
-    font-size: 28px;
+    font-size: 32px;
 }
 
 #user-board, #computer-board {
     display: grid;
     grid-template-columns: repeat(10, var(--cell-size));
-}
-
-.cell, .ship > div {
-    width: var(--cell-size);
-    height: var(--cell-size);
-}
-
-.cell {
-    background-color: deepskyblue;
-    border: 1px solid white;
-}
-
-.ship > div {
-    border: 0.5px solid white;
-}
-
-/* Style applied when user selects a ship to place*/
-.five { background-color: rgb(42, 100, 47); }
-.four { background-color: rgb(42, 120, 47); }
-.three-1 { background-color: rgb(42, 80, 47); }
-.three-2 { background-color: rgb(42, 140, 47); }
-.two {  background-color: rgb(42, 100, 77); }
-
-.selected {
-    background-color: yellow;
-    border: 1px solid black;
+    box-shadow: var(--shadow);
 }
 
 .hit {
-    background-color: lime;
+    background: linear-gradient(45deg, red, tomato, gold);
+    background-size: 400% 400%;
+    animation: gradientAnimation 1.5s linear infinite;
+}
+
+@keyframes gradientAnimation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
 }
 
 .miss {
-    background-image: url('images/x-icon.png');
+    filter: opacity(75%);
+    transition: var(--filter);
+    background-image: url(images/x-icon.png);
     background-size: contain;
 }
 
 .sunken {
-    background-color: yellow;
+    background-color: rgb(87, 87, 87);
 }
 
 .hover {
@@ -209,11 +236,40 @@ input[type=text]:focus {
 }
 
 #result-dialog {
-    width: 400px;
-    height: 200px;
+    width: 800px;
+    height: 400px;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
+    border-radius: 20px;
+    background-color: black;
+    border: 10px solid white;
+}
+
+#result-dialog::backdrop {
+    background-color: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(20px);
+}
+
+#result-dialog * { color: white; }
+
+#message { 
+    margin-top: 10px;
+    font-size: 24px;
+    color: lightgrey;
+}
+
+#dialog-btns { margin-top: 30px; }
+
+#result-dialog button {
+    margin-inline: 5px;
+    padding: 5px;
+    font-size: 28px;
+    border: 2px solid white ;
+}
+
+#winner {
+    font-size: 60px;
 }
 
 #dialog-content {
@@ -223,10 +279,37 @@ input[type=text]:focus {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    row-gap: 1rem;
 }
 
-dialog::backdrop {
-    background-color: rgba(255, 255, 255, 0.3);
-    backdrop-filter: blur(12px);
+#cancel-btn {
+    background-color: transparent;
+}
+
+#play-again-btn {
+    color: black;
+}
+
+#cancel-btn:hover {
+    transition: var(--hover);
+    background-color: gray;
+    transform: scale(1.1);
+}
+
+#play-again-btn:hover {
+    transition: var(--hover);
+    background-color: gray;
+    transform: scale(1.1);
+}
+
+#restart-btn {
+    background-color: royalblue;
+    border: 2px solid white;
+    font-size: 28px;
+    padding: 5px;
+}
+
+#restart-btn:hover {
+    background-color: rgb(35, 58, 126);
+    transition: var(--hover);
+    transform: scale(1.1);
 }

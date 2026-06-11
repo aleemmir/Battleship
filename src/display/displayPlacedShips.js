@@ -21,7 +21,7 @@ function hideUserName() {
     username.style.display = 'none';
 }
 
-export function generateBoard(attribute) {
+export function generateBoard() {
     const container = document.getElementById('user-board');
     for (let i = 0; i < 10; i++) {
         for (let j = 0; j < 10; j++) {
@@ -102,9 +102,10 @@ export function hideDirectionDiv() {
     directionDiv.style.display = 'none';
 }
 
-export function renderHoverEffect(placement, callback, shipClass, filter) {
+export function renderHoverEffect(placement, callback, shipClass) {
+    const userBoard = document.getElementById('user-board');
     placement.forEach(cell => {
-        const div = document.querySelector(`[data-cell="${cell[0]},${cell[1]}"]`);
+        const div = userBoard.querySelector(`[data-cell="${cell[0]},${cell[1]}"]`);
         callback(div, shipClass);
     });
 }

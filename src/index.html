@@ -11,7 +11,7 @@
     <h1 id="title">Battleship</h1>
 
     <form id="username-form">
-        <input id="username-input" type="text" placeholder="Enter your name" value="Steve" required>
+        <input id="username-input" type="text" placeholder="Enter your name" autocomplete="off" required>
         <input id="submit-btn" type="submit" value="Submit">
     </form>
 
@@ -55,6 +55,8 @@
     <dialog id="result-dialog">
         <div id="dialog-content">
             <h2 id="winner"></h2>
+
+            <p id="message">"Thank you for playing!"</p>
 
             <div id="dialog-btns">
                 <button id="cancel-btn">Cancel</button>

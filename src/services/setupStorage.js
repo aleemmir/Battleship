@@ -11,7 +11,7 @@ export function restoreSetupDisplay(player) {
 }
 
 export function removeSetupDisplay() {
-    ['placedShips', 'selectedCells', 'usersBoard'].forEach(key => {
+    ['placedShips', 'usersBoard', 'fiveStyling', 'fourStyling', 'three-1Styling', 'three-2Styling', 'twoStyling'].forEach(key => {
         localStorage.removeItem(key);
     });
     location.reload();
@@ -19,20 +19,34 @@ export function removeSetupDisplay() {
 
 function saveSelectedCells() {
     const userBoard = document.getElementById('user-board');
-    const selected = [...userBoard.querySelectorAll('.selected')].map(div => div.dataset.cell);
-    if (selected.length > 0) 
-        localStorage.setItem('selectedCells', JSON.stringify(selected));
+    const selected = {
+        five: [...userBoard.querySelectorAll('.five')].map(div =>               div.dataset.  cell),
+        four: [...userBoard.querySelectorAll('.four')].map(div => div.dataset.cell),
+        'three-1': [...userBoard.querySelectorAll('.three-1')].map(div => div.dataset.cell),
+        'three-2': [...userBoard.querySelectorAll('.three-2')].map(div => div.dataset.cell),
+        two: [...userBoard.querySelectorAll('.two')].map(div => div.dataset.cell)
+    }
+    
+    if (selected) {
+        const list = ['five', 'four', 'three-1', 'three-2', 'two'];
+        for (let i = 0; i < list.length; i++) {
+            localStorage.setItem(`${list[i]}Styling`, JSON.stringify(selected[list[i]]));
+        }
+    }
 }
 
 function restoreSelectedCells() {
-    const savedCells = JSON.parse(localStorage.getItem('selectedCells'));
+    const list = ['five', 'four', 'three-1', 'three-2', 'two'];
 
-    if (savedCells) {
-        savedCells.forEach(cell => {
-            const div = document.querySelector(`[data-cell="${cell}"]`);
-            if (div)
-                div.classList.add('selected');
-        });
+    for (let i = 0; i < list.length; i++) {
+        const savedCells = JSON.parse(localStorage.getItem(`${list[i]}Styling`));
+        if (savedCells) {
+            savedCells.forEach(cell => {
+                const div = document.querySelector(`[data-cell="${cell}"]`);
+                if (div)
+                    div.classList.add(list[i]);
+            });
+        }
     }
 }
 

@@ -32,11 +32,14 @@ function selectShip(user, board, ships, placements) {
         ship.addEventListener('click', () => {
             // Update current ship to selected
             ship.setAttribute("data-selected", true);
+            addClass(ship, 'add-filter');
             // Add selected class to all cells 
+            /*
             const cells = ship.childNodes
             for (const cell of cells) {
                 cell.classList.add('selected');
             }
+            */
             const dir = getCurrentDirection();
             renderPlacedShips(user, board, ships, ship, dir, placements);
         });
@@ -50,6 +53,9 @@ function renderPlacedShips(user, board, ships, ship, dir, placements) {
     let lastPlacement = null; // track the last rendered hover
     const cellHandlers = [];
 
+    let shipClass = selectedShip.className;
+    shipClass = shipClass.slice(5).replace(' add-filter', '');
+
     // Add of hover effect
     board.querySelectorAll('div').forEach(cell => {
         const mouseenter = () => {
@@ -58,12 +64,12 @@ function renderPlacedShips(user, board, ships, ship, dir, placements) {
             const validCells = user.gameBoard.validatePlacement(shipLength, row, col, dir[0], dir[1]);
             if (!validCells) return;
             lastPlacement = validCells;
-            renderHoverEffect(validCells, addClass);
+            renderHoverEffect(validCells, addClass, shipClass);
         }
 
         const mouseleave = () => {
             if (!lastPlacement) return;
-            renderHoverEffect(lastPlacement, removeClass);
+            renderHoverEffect(lastPlacement, removeClass, shipClass);
             lastPlacement = null;
         }
 

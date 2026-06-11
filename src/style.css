@@ -8,7 +8,9 @@
 
 :root {
     --cell-size: 2rem;
-    --shadow: 5px 5px 10px grey;
+    --shadow: 5px 5px 10px rgb(73, 73, 73);
+    --filter: filter 0.3s ease-in-out, transform 0.3s ease-in-out;
+    --hover: background-color 0.3s ease-in-out;
 }
 
 * {
@@ -16,6 +18,7 @@
     padding: 0px;
     margin: 0px;
     box-sizing: border-box;
+    color: white;
 }
 
 body {
@@ -23,7 +26,7 @@ body {
     flex-direction: column;
     align-items: center;
     height: 100vh;
-    background-color: paleturquoise;
+    background-color: black;
 }
 
 body, body > div {
@@ -33,6 +36,8 @@ body, body > div {
 button, input {
     padding: 3px;
     border-radius: 8px;
+    box-shadow: var(--shadow);
+    transition: var(--hover);
 }
 
 /* Form screen styling */
@@ -55,12 +60,17 @@ button, input {
 
 #username-form > * {
     font-size: 1.5rem;
-    box-shadow: var(--shadow);
+    background-color: deepskyblue;
+    border: 2px solid white;
+}
+
+#username-input {
+    color: white;
 }
 
 #submit-btn {
-    background-color: black;
-    color: yellow;
+    background-color: blue;
+    color: white;
 }
 
 input[type=text] {
@@ -73,24 +83,13 @@ input[type=text]:focus {
     color: white;
 }
 
-#submit-btn:hover {
-    background-color: gray;
-}
-
-/* Setup and game styling */
+/* Place ships and game styling */
 
 #game {
     display: none; /* Display flex during setup phase */
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    width: 35rem;
-}
-
-#user-board > div, #computer-board > div, .ship > div {
-    border: 1px solid white;
-    width: var(--cell-size);
-    height: var(--cell-size);
 }
 
 #ships {
@@ -104,11 +103,12 @@ input[type=text]:focus {
 }
 
 .ship {
-    display: flex;
+    display: flex;  
 }
 
-.ship > div {
-    background-color: darkgreen;
+.add-filter {
+    filter: drop-shadow(7px 7px 6px #007bff);;
+    transition: var(--filter);
 }
 
 #direction {
@@ -118,11 +118,31 @@ input[type=text]:focus {
     gap: 20px
 }
 
+#direction input {
+    box-shadow: none;
+}
+
+#clear-btn, #start-btn {
+    margin-inline: 5px;
+    font-size: 1.25rem;
+    border-color: white;
+}
+
+#clear-btn {
+    background-color: blue;
+    color: white
+}
+
+#start-btn {
+    background-color: purple;
+}
+
 #boards {
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 40px;
+    margin-bottom: 20px;
 }
 
 #user, #computer {
@@ -145,13 +165,30 @@ input[type=text]:focus {
     grid-template-columns: repeat(10, var(--cell-size));
 }
 
-#user-board > div, #computer-board > div {
-    background-color: dodgerblue;
+.cell, .ship > div {
+    width: var(--cell-size);
+    height: var(--cell-size);
+}
+
+.cell {
+    background-color: deepskyblue;
+    border: 1px solid white;
+}
+
+.ship > div {
+    border: 0.5px solid white;
 }
 
 /* Style applied when user selects a ship to place*/
+.five { background-color: rgb(42, 100, 47); }
+.four { background-color: rgb(42, 120, 47); }
+.three-1 { background-color: rgb(42, 80, 47); }
+.three-2 { background-color: rgb(42, 140, 47); }
+.two {  background-color: rgb(42, 100, 77); }
+
 .selected {
-    background-color: blue;
+    background-color: yellow;
+    border: 1px solid black;
 }
 
 .hit {
@@ -159,7 +196,8 @@ input[type=text]:focus {
 }
 
 .miss {
-    background-color: red;
+    background-image: url('images/x-icon.png');
+    background-size: contain;
 }
 
 .sunken {
@@ -167,7 +205,7 @@ input[type=text]:focus {
 }
 
 .hover {
-    background-color: deepskyblue;
+    background-color: mediumslateblue;
 }
 
 #result-dialog {

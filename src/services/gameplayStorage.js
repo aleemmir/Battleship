@@ -50,9 +50,6 @@ function saveMoves(user, computer) {
 
     const computerMoves = computer.gameBoard.moves;
     localStorage.setItem('computerMoves', JSON.stringify(computerMoves));
-
-    const computerHunt = computer.gameBoard.cpuHunt;
-    localStorage.setItem('cpuHunt', JSON.stringify(computerHunt));
 }
 
 function restoreMoves(user, computer) {
@@ -63,9 +60,6 @@ function restoreMoves(user, computer) {
 
     const computerMoves = JSON.parse(localStorage.getItem('computerMoves'));
     computer.gameBoard.moves = computerMoves;
-
-    const computerHunt = JSON.parse(localStorage.getItem('cpuHunt'));
-    computer.gameBoard.cpuHunt = computerHunt;
 }
 
 // Attacked Cells
@@ -87,32 +81,6 @@ function restoreAttackedCells(player, board, key) {
         const div = board.querySelector(`[data-cell="${cell}"]`);
         if (div) div.classList.add(state);
     });
-}
-
-// Computer's next moves
-
-export function saveCpuNextMoves(moves) {
-    localStorage.setItem('cpuNextMoves', JSON.stringify(moves));
-}
-
-export function restoreCpuNextmoves() {
-    const moves = JSON.parse(localStorage.getItem('cpuNextMoves'));
-    if (!moves) 
-        return [];
-    return moves;
-}
-
-// Computer's active hits
-
-export function saveCpuActiveHits(activeHits) {
-    localStorage.setItem('cpuActiveHits', JSON.stringify(activeHits));
-}
-
-export function restoreCpuActiveHits() {
-    const moves = JSON.parse(localStorage.getItem('cpuActiveHits'));
-    if (!moves) 
-        return [];
-    return moves;
 }
 
 

@@ -30,6 +30,7 @@ export function generateBoard(attribute) {
             div.setAttribute('data-cell', [i, j]);
             div.setAttribute('data-row', i);
             div.setAttribute('data-col', j);
+            addClass(div, 'cell');
         }
     }
 }
@@ -37,18 +38,18 @@ export function generateBoard(attribute) {
 function generateShips(player) {
     const shipsContainer = document.getElementById('ships');
 
-    const shipLengths = player.ships();
+    const shipsObj = player.ships();
 
-    shipLengths.forEach(shipLength => {
-
+    shipsObj.forEach(shipObj => {
         const ship = document.createElement('div');
         ship.classList.add("ship");
-        ship.setAttribute("data-length", shipLength);
+        ship.setAttribute("data-length", shipObj.size);
+        addClass(ship, shipObj.className);
         ship.setAttribute('data-selected', false);
         ship.setAttribute('data-placed', false);
         shipsContainer.appendChild(ship);
 
-        for (let i = 0; i < shipLength; i++) {
+        for (let i = 0; i < shipObj.size; i++) {
             const div = document.createElement('div');
             ship.appendChild(div);
         }
@@ -101,10 +102,10 @@ export function hideDirectionDiv() {
     directionDiv.style.display = 'none';
 }
 
-export function renderHoverEffect(placement, callback) {
+export function renderHoverEffect(placement, callback, shipClass, filter) {
     placement.forEach(cell => {
         const div = document.querySelector(`[data-cell="${cell[0]},${cell[1]}"]`);
-        callback(div, 'selected');
+        callback(div, shipClass);
     });
 }
 

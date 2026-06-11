@@ -8,24 +8,13 @@ export class Gameboard {
         this.ships = [];
         this.attackedCells = [];
         this.moves = []; // Used to track cpu moves
-        this.cpuHunt = []; // Checkerboard hunt pattern for cpu
         this.generateMoves();
-        this.generateCpuHunt();
     }
  
     generateMoves() {
         for (let i = 0; i < 10; i++) {
             for (let j = 0; j < 10; j++) {
                 this.moves.push(`${i},${j}`);
-            }
-        }
-    }
-
-    generateCpuHunt() {
-        const randStart = Math.floor(Math.random() * 2);
-        for (let i = 0; i < 10; i++) {
-            for (let j = (i + randStart) % 2; j < 10; j+=2) {
-                this.cpuHunt.push(`${i},${j}`);
             }
         }
     }
